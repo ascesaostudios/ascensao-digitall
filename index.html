@@ -2,123 +2,149 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ascensão Digitall — Ebooks práticos</title>
-<meta name="description" content="Ebooks práticos da Ascensão Digitall: Muse na Prática, Renda Extra na Prática e Emagrecimento na Prática.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ascensão Digitall — 29 ebooks práticos</title>
+<meta name="description" content="29 ebooks práticos em 5 categorias: dinheiro e negócios, saúde e beleza, casa e comida, criatividade e digital, mente e hábitos. Acesso imediato via Kiwify.">
 <style>
-:root{--navy:#06182f;--gold:#d4af37;--gold2:#f3d36b;--text:#eef4fc;--muted:#b9c9dd}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#17406f,var(--navy) 60%);color:var(--text);line-height:1.6}
-a{color:inherit}.wrap{max-width:1140px;margin:auto;padding:0 20px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}.brand{display:flex;gap:12px;align-items:center;font-weight:800;text-decoration:none}
-.logo{width:46px;height:46px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-family:Georgia,serif;font-size:28px;background:#0b274b;box-shadow:0 0 24px rgba(212,175,55,.35);animation:float 4s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.navlinks a{margin-left:20px;color:var(--muted);text-decoration:none}.navlinks a:hover{color:var(--gold2)}
-.hero{text-align:center;padding:64px 0 40px;animation:fadeUp .8s ease both}@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.eyebrow{color:var(--gold2);text-transform:uppercase;letter-spacing:3px;font-size:.8rem;font-weight:700}h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;margin:14px 0}h1 span{color:var(--gold2)}
-.hero p{max-width:720px;margin:0 auto 28px;color:var(--muted);font-size:1.15rem}
-.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#071a33;font-weight:800;text-decoration:none;padding:15px 28px;border-radius:999px;box-shadow:0 10px 26px rgba(212,175,55,.28);transition:transform .25s,box-shadow .25s}.btn:hover,.btn:active{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 32px rgba(212,175,55,.4)}
+:root{--navy:#06182f;--gold:#d4af37;--gold2:#f0d27a;--cream:#f7f1de;--muted:#c9d4e6;--line:rgba(212,175,55,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(1000px 500px at 50% -100px,#173d6e,var(--navy) 60%);color:var(--cream);line-height:1.55}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.logo{width:46px;height:46px;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;font-weight:900;color:var(--gold2);background:rgba(212,175,55,.1)}
+.brand b{display:block;letter-spacing:.06em}.brand small{color:var(--muted)}
+.navlinks a{margin-left:18px;color:var(--muted);text-decoration:none}.navlinks a:hover{color:var(--gold2)}
+.hero{text-align:center;padding:58px 0 34px}.eyebrow{color:var(--gold2);text-transform:uppercase;letter-spacing:.22em;font-size:.8rem;font-weight:700}
+h1{font-size:clamp(2.1rem,6vw,4rem);line-height:1.08;margin:14px auto;max-width:850px}h1 span{color:var(--gold2)}
+.hero p{max-width:760px;margin:0 auto 26px;color:var(--muted);font-size:1.08rem}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1400;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px;box-shadow:0 10px 26px rgba(212,175,55,.25)}
 .btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold);box-shadow:none;margin-left:10px}
-.stats{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:36px}.stat{min-width:150px;padding:16px;border:1px solid rgba(212,175,55,.45);border-radius:16px;background:rgba(255,255,255,.04)}.stat strong{display:block;font-size:2rem;color:var(--gold2)}.stat span{color:var(--muted);font-size:.9rem}
-section{padding:46px 0}h2{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 10px}.lead{text-align:center;color:var(--muted);max-width:700px;margin:0 auto 30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-.benefit,.card,.step,.faq{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(212,175,55,.45);border-radius:20px;padding:26px;transition:transform .3s ease,border-color .3s,box-shadow .3s}
-.benefit:hover,.card:hover,.step:hover,.benefit:active,.card:active,.step:active{transform:translateY(-8px);border-color:var(--gold2);box-shadow:0 22px 44px rgba(0,0,0,.45)}
-.benefit h3,.step h3{color:var(--gold2);margin-top:0}.benefit p,.step p,.card p,.faq p{color:var(--muted)}
-.card{text-align:center;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.tag{position:absolute;top:16px;right:16px;background:var(--gold);color:#071a33;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;text-transform:uppercase}
-.cover{height:120px;border-radius:14px;background:linear-gradient(135deg,#123a68,#071a33);border:1px solid rgba(212,175,55,.6);display:grid;place-items:center;font-family:Georgia,serif;font-size:56px;color:var(--gold2);margin-bottom:18px;transition:transform .3s}.card:hover .cover{transform:scale(1.04) rotate(-1deg)}
-.card h3{font-size:1.45rem;margin:8px 0}.card ul{text-align:left;color:var(--muted);padding-left:20px}.price{font-size:2.2rem;font-weight:900;color:#fff;margin:16px 0 4px}.price small{display:block;font-size:.85rem;color:var(--muted);font-weight:400}
-.num{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#071a33;display:grid;place-items:center;font-weight:900;margin-bottom:12px}
-.secure{text-align:center;background:#0b274b;border:1px solid var(--gold);border-radius:22px;padding:34px 24px}.secure h2{color:var(--gold2)}
-details.faq{margin:12px 0}summary{cursor:pointer;font-weight:700;color:#fff;list-style:none}summary:after{content:' +';color:var(--gold2)}details[open] summary:after{content:' −'}details p{margin-bottom:0;animation:fadeUp .35s ease both}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.reveal.visible{opacity:1;transform:none}
-.float-ig{position:fixed;right:18px;bottom:18px;z-index:50;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#071a33;font-weight:800;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .25s}.float-ig:hover,.float-ig:active{transform:translateY(-4px) scale(1.04)}
-footer{border-top:1px solid rgba(212,175,55,.35);text-align:center;padding:34px 20px 90px;color:var(--muted)}footer a{color:var(--gold2);font-weight:700;text-decoration:none}
-@media(max-width:640px){.navlinks{display:none}.hero{padding-top:38px}.btn{display:block;margin:10px auto;max-width:340px}.btn.ghost{margin-left:auto}.stat{min-width:120px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.stats{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:38px 0 8px}
+.stat{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:16px;padding:16px 26px;min-width:150px}.stat b{display:block;font-size:1.7rem;color:var(--gold2)}.stat span{color:var(--muted);font-size:.9rem}
+section{padding:44px 0}h2{text-align:center;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 12px}.sub{text-align:center;color:var(--muted);max-width:720px;margin:0 auto 28px}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+.filter{background:rgba(255,255,255,.05);color:var(--cream);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:.95rem}
+.filter:hover{border-color:var(--gold)}.filter.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1400;border-color:var(--gold)}
+.count{text-align:center;color:var(--muted);margin:0 0 10px}
+.cat{padding:26px 0 6px}.cat h3{font-size:1.55rem;color:var(--gold2);border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.cover{background:#0a1c36}.cover img{display:block;width:100%;height:auto;object-fit:contain}
+.renda{aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:24px;background:radial-gradient(circle at 50% 20%,#1d4a82,#071a33 70%)}
+.renda .tag{color:var(--gold2);letter-spacing:.2em;font-size:.72rem;font-weight:800}.renda b{font-size:1.9rem;line-height:1.15}.renda span{color:var(--muted)}
+.body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}.body h4{margin:0;font-size:1.12rem;line-height:1.3}
+.catlabel{color:var(--gold2);font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.price{font-size:1.45rem;font-weight:900;color:var(--gold2);margin-top:auto}.price small{font-size:.8rem;color:var(--muted);font-weight:400;display:block}
+.buy{display:block;text-align:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1400;font-weight:800;text-decoration:none;padding:13px;border-radius:12px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.box{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:18px;padding:24px}.box h3{color:var(--gold2);margin-top:0}.box p{color:var(--muted)}
+.faq{max-width:820px;margin:0 auto;display:grid;gap:14px}details{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:16px 20px}summary{cursor:pointer;font-weight:800}details p{color:var(--muted)}
+.cta{text-align:center;border:1px solid var(--line);border-radius:24px;padding:42px 24px;background:linear-gradient(135deg,rgba(212,175,55,.14),rgba(255,255,255,.03))}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);text-align:center;font-size:.92rem}
+[hidden]{display:none!important}
+@media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr}}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}.body{padding:13px}.body h4{font-size:.98rem}.price{font-size:1.2rem}.buy{padding:11px 6px;font-size:.92rem}.navlinks{display:none}.btn.ghost{margin:10px 0 0}.stat{min-width:120px;padding:12px 16px}.renda b{font-size:1.35rem}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><a class="brand" href="#"><span class="logo">A</span> Ascensão Digitall</a><div class="navlinks"><a href="#ebooks">Ebooks</a><a href="#como-funciona">Como funciona</a><a href="#faq">FAQ</a><a href="https://www.instagram.com/ascensao.digitall">Instagram</a></div></nav>
-<header class="hero"><p class="eyebrow">Conhecimento prático, direto ao ponto</p><h1>Ascensão <span>Digitall</span></h1><p>Ebooks objetivos para você aprender, aplicar e evoluir no seu ritmo — sem enrolação e sem promessas milagrosas. Conteúdo claro, passo a passo, para ler no celular ou no computador.</p><a class="btn" href="#ebooks">Ver os ebooks</a><a class="btn ghost" href="https://www.instagram.com/ascensao.digitall">@ascensao.digitall</a>
-<div class="stats"><div class="stat"><strong data-count="3">0</strong><span>ebooks na coleção</span></div><div class="stat"><strong data-count="2">0</strong><span>disponíveis agora</span></div><div class="stat"><strong data-count="100" data-suffix="%">0</strong><span>digital, leia onde estiver</span></div></div></header>
-<section class="reveal"><h2>Por que a Ascensão Digitall?</h2><p class="lead">Material feito para quem quer sair da teoria e colocar em prática.</p><div class="grid">
-<div class="benefit"><h3>Direto ao ponto</h3><p>Linguagem simples e conteúdo organizado para você entender e aplicar sem perder tempo.</p></div>
-<div class="benefit"><h3>Leia onde estiver</h3><p>Ebook digital para acessar pelo celular, tablet ou computador, no seu ritmo.</p></div>
-<div class="benefit"><h3>Preço acessível</h3><p>Conhecimento prático por R$ 24,90, com pagamento processado pela Kiwify.</p></div>
-<div class="benefit"><h3>Sem promessa milagrosa</h3><p>Resultados dependem da sua dedicação e aplicação. Aqui você encontra o caminho, com honestidade.</p></div>
-</div></section>
-<section id="ebooks" class="reveal"><h2>Nossos ebooks</h2><p class="lead">Escolha o tema que faz sentido para o seu momento.</p><div class="grid">
-
-<article class="card"><span class="tag">Disponível</span><div class="cover">A</div><h3>Renda Extra na Prática</h3><p>Ideias e caminhos práticos para você começar a construir uma renda extra com o que já sabe.</p><ul><li>Ideias para começar</li><li>Primeiros passos organizados</li><li>Sem promessa de ganho fácil</li></ul><p class="price">R$ 24,90<small>pagamento via Kiwify</small></p><a class="btn" href="https://pay.kiwify.com.br/h3ZhOzm">Comprar na Kiwify</a></article>
-<article class="card"><span class="tag">Em breve</span><div class="cover">A</div><h3>Emagrecimento na Prática</h3><p>Um guia prático e responsável sobre hábitos e emagrecimento, sem fórmulas milagrosas.</p><ul><li>Hábitos sustentáveis</li><li>Orientação prática</li><li>Lançamento em breve</li></ul><p class="price">R$ 24,90<small>em breve</small></p><a class="btn ghost" href="https://www.instagram.com/ascensao.digitall">Avisar no Instagram</a></article>
-</div></section>
-<section id="como-funciona" class="reveal"><h2>Como funciona</h2><p class="lead">Em poucos passos você garante o seu ebook.</p><div class="grid">
-<div class="step"><div class="num">1</div><h3>Escolha o ebook</h3><p>Selecione o título ideal para o seu objetivo.</p></div>
-<div class="step"><div class="num">2</div><h3>Pague na Kiwify</h3><p>Clique em comprar e finalize no checkout seguro da Kiwify.</p></div>
-<div class="step"><div class="num">3</div><h3>Receba e leia</h3><p>Após a confirmação do pagamento, siga as instruções da Kiwify para acessar seu ebook.</p></div>
-</div></section>
-<section class="reveal"><div class="secure"><h2>Compra segura pela Kiwify</h2><p>O pagamento é processado pela Kiwify, plataforma especializada em produtos digitais. Confira no checkout as formas de pagamento, condições e garantia aplicáveis à sua compra antes de finalizar.</p><a class="btn" href="#ebooks">Escolher meu ebook</a></div></section>
-<section id="faq" class="reveal"><h2>Perguntas frequentes</h2><p class="lead">Toque em uma pergunta para abrir a resposta.</p>
-<details class="faq"><summary>Como recebo o ebook?</summary><p>Após a confirmação do pagamento pela Kiwify, você recebe as instruções de acesso conforme o checkout da plataforma.</p></details>
-<details class="faq"><summary>Posso ler no celular?</summary><p>Sim. O ebook é digital e pode ser lido no celular, tablet ou computador.</p></details>
-<details class="faq"><summary>Qual é o preço?</summary><p>Os ebooks disponíveis custam R$ 24,90 cada. O Emagrecimento na Prática está em breve.</p></details>
-<details class="faq"><summary>O pagamento é seguro?</summary><p>Sim, o pagamento é processado pela Kiwify. Verifique no checkout as condições e a garantia aplicáveis.</p></details>
-<details class="faq"><summary>Vocês garantem resultados?</summary><p>Não fazemos promessas milagrosas. O ebook entrega conhecimento prático; os resultados dependem da sua aplicação e dedicação.</p></details>
+<nav><a class="brand" href="#"><span class="logo">AD</span><span><b>ASCENSÃO DIGITALL</b><small>Ebooks práticos para evoluir</small></span></a><div class="navlinks"><a href="#catalogo">Catálogo</a><a href="#como-funciona">Como funciona</a><a href="#faq">Perguntas frequentes</a></div></nav>
+<header class="hero">
+<div class="eyebrow">Conhecimento prático • Acesso imediato</div>
+<h1>29 ebooks para aprender, aplicar e <span>ascender</span></h1>
+<p>Um catálogo completo em 5 categorias — dinheiro e negócios, saúde e beleza, casa e comida, criatividade e digital, mente e hábitos. Escolha o seu, pague com segurança pela Kiwify e comece a ler em minutos.</p>
+<a class="btn" href="#catalogo">Ver os 29 ebooks</a><a class="btn ghost" href="#como-funciona">Como funciona</a>
+<div class="stats"><div class="stat"><b>29</b><span>ebooks no catálogo</span></div><div class="stat"><b>5</b><span>categorias</span></div><div class="stat"><b>100%</b><span>digital, acesso imediato</span></div></div>
+</header>
+<section id="catalogo">
+<h2>Catálogo completo</h2>
+<p class="sub">Filtre por categoria e encontre o ebook ideal para o seu momento. Todos com capa completa, preço único e compra segura pela Kiwify.</p>
+<div class="filters" id="filters" role="group" aria-label="Filtrar por categoria"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div id="catalog"></div>
 </section>
+<section id="como-funciona">
+<h2>Como funciona</h2><p class="sub">Simples, rápido e seguro.</p>
+<div class="cols">
+<div class="box"><h3>1. Escolha seu ebook</h3><p>Navegue pelas 5 categorias e escolha entre os 29 títulos do catálogo.</p></div>
+<div class="box"><h3>2. Pague pela Kiwify</h3><p>Clique em “Comprar na Kiwify” e finalize com Pix, cartão ou boleto em ambiente seguro.</p></div>
+<div class="box"><h3>3. Receba e leia</h3><p>Após a confirmação, o acesso é liberado imediatamente para ler no celular, tablet ou computador.</p></div>
+</div></section>
+<section id="faq">
+<h2>Perguntas frequentes</h2><p class="sub">Tire suas dúvidas antes de comprar.</p>
+<div class="faq">
+<details><summary>Quantos ebooks estão disponíveis?</summary><p>São 29 ebooks, organizados em 5 categorias: Dinheiro e Negócios (5), Saúde e Beleza (5), Casa e Comida (6), Criatividade e Digital (8) e Mente e Hábitos (5).</p></details>
+<details><summary>Quais são os preços?</summary><p>Os ebooks custam entre R$ 19,50 e R$ 24,90, conforme o título. O preço de cada ebook está indicado no seu card, sem mensalidades: é um pagamento único.</p></details>
+<details><summary>Como recebo meu ebook?</summary><p>Após a confirmação do pagamento pela Kiwify, você recebe o acesso ao ebook digital imediatamente, no e-mail cadastrado na compra.</p></details>
+<details><summary>Posso ler no celular?</summary><p>Sim. Os ebooks são digitais e podem ser lidos no celular, tablet ou computador, onde você estiver.</p></details>
+<details><summary>O pagamento é seguro?</summary><p>Sim. Todas as compras são processadas pela Kiwify, plataforma especializada em produtos digitais, com opções como Pix, cartão e boleto.</p></details>
+</div></section>
+<section><div class="cta"><h2>Comece sua ascensão hoje</h2><p class="sub">29 ebooks práticos esperando por você, a partir de R$ 19,50.</p><a class="btn" href="#catalogo">Escolher meu ebook</a></div></section>
+<footer>© Ascensão Digitall — Ebooks práticos para evoluir. Compras processadas com segurança pela Kiwify.</footer>
 </div>
-<footer><span class="logo" style="margin:0 auto 12px">A</span><p><strong>Ascensão Digitall</strong><br>Siga no Instagram: <a href="https://www.instagram.com/ascensao.digitall">@ascensao.digitall</a></p><p>© Ascensão Digitall. Todos os direitos reservados.</p></footer>
-<a class="float-ig" href="https://www.instagram.com/ascensao.digitall" aria-label="Instagram Ascensão Digitall">Instagram @ascensao.digitall</a>
 <script>
-(function(){
-var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:.12}):null;
-document.querySelectorAll('.reveal').forEach(function(el){if(io){io.observe(el);}else{el.classList.add('visible');}});
-document.querySelectorAll('[data-count]').forEach(function(el){var end=+el.dataset.count,suf=el.dataset.suffix||'',start=null;function tick(t){if(!start)start=t;var p=Math.min((t-start)/900,1);el.textContent=Math.round(end*p)+suf;if(p<1)requestAnimationFrame(tick);}requestAnimationFrame(tick);});
-document.querySelectorAll('details.faq').forEach(function(d){d.addEventListener('toggle',function(){if(d.open){document.querySelectorAll('details.faq').forEach(function(o){if(o!==d)o.open=false;});}});});
-})();
+const CATS={dinheiro:"Dinheiro e Negócios",saude:"Saúde e Beleza",casa:"Casa e Comida",criatividade:"Criatividade e Digital",mente:"Mente e Hábitos"};
+const BOOKS=[
+["dinheiro","Domine a IA com o Muse","24,90","Rgobgyi","media-generation-capa-vertical-premium-de-ebook-0-3a707f68-988e-432f-835b-7638633b7306.webp"],
+["dinheiro","Renda Extra na Prática","24,90","h3ZhOzm",""],
+["dinheiro","Marketing Digital na Prática","19,90","FOsM6K0","Marketing-Digital-na-Pratica-Capa.png"],
+["dinheiro","Vendas Online na Prática","19,90","aytpD3K","Vendas-Online-na-Pratica-Capa.png"],
+["dinheiro","Templates e Planilhas na Prática","24,90","Cu7LsvD","Templates-e-Planilhas-na-Pratica-Capa.png"],
+["saude","Emagrecimento na Prática","24,90","A2vVebq","media-generation-capa-vertical-premium-de-ebook-0-44a5804a-5e6f-4b46-9cd0-1f3f09d5bdfb.webp"],
+["saude","Receitas Fitness na Prática","19,90","S3rsLKD","Receitas-Fitness-na-Pratica-Capa.png"],
+["saude","Beleza e Estética na Prática","19,90","O04Ng8Z","Beleza-e-Estetica-na-Pratica-Capa.png"],
+["saude","Skincare na Prática","19,90","3gsSKl9","Skincare-na-Pratica-Capa.png"],
+["saude","Yoga e Meditação na Prática","19,90","Fj5dKMc","Yoga-e-Meditacao-na-Pratica-Capa.png"],
+["casa","Culinária na Prática","19,50","E7YkObC","Culinaria-na-Pratica-Capa.png"],
+["casa","Confeitaria na Prática","19,90","jvkjqVP","Confeitaria-na-Pratica-Capa.png"],
+["casa","Receitas Econômicas na Prática","19,50","Js02KKN","Receitas-Economicas-na-Pratica-Capa.png"],
+["casa","Organização Doméstica na Prática","19,90","2r84ODQ","Organizacao-Domestica-na-Pratica-Capa.png"],
+["casa","Decoração na Prática","24,90","ufmfSbF","Decoracao-na-Pratica-Capa.png"],
+["casa","Jardinagem na Prática","19,90","pAKlIPG","Jardinagem-na-Pratica-Capa.png"],
+["criatividade","Artesanato na Prática","19,90","DpEvKXC","Artesanato-na-Pratica-Capa.png"],
+["criatividade","Fotografia na Prática","24,90","u6aVg1d","Fotografia-na-Pratica-Capa.png"],
+["criatividade","Design Gráfico na Prática","24,90","5ITnodp","Design-Grafico-na-Pratica-Capa.png"],
+["criatividade","Edição de Vídeos na Prática","24,90","1S1FrdU","Edicao-de-Videos-na-Pratica-Capa.png"],
+["criatividade","Criação de Conteúdo na Prática","19,90","zSE2Aq7","Criacao-de-Conteudo-na-Pratica-Capa.png"],
+["criatividade","Instagram e Redes Sociais na Prática","19,90","eTUv8xs","Instagram-e-Redes-Sociais-na-Pratica-Capa.png"],
+["criatividade","Tecnologia na Prática","24,90","ZJmhsPx","Tecnologia-na-Pratica-Capa.png"],
+["criatividade","Aplicativos e Ferramentas Digitais na Prática","24,90","Lki4AH5","Aplicativos-e-Ferramentas-Digitais-na-Pratica-Capa.png"],
+["mente","Produtividade na Prática","19,90","1PMEndb","Produtividade-na-Pratica-Capa.png"],
+["mente","Técnicas de Estudo na Prática","19,90","dVqJavG","Tecnicas-de-Estudo-na-Pratica-Capa.png"],
+["mente","Autoestima na Prática","19,90","2XiBMfv","Autoestima-na-Pratica-Capa.png"],
+["mente","Disciplina e Hábitos na Prática","19,90","Jr2QC56","Disciplina-e-Habitos-na-Pratica-Capa.png"],
+["mente","Guias e Manuais Práticos na Prática","19,90","gLCCtTV","Guias-e-Manuais-Praticos-na-Pratica-Capa.png"]
+];
+const catalog=document.getElementById("catalog"),filters=document.getElementById("filters"),count=document.getElementById("count");
+Object.keys(CATS).forEach(function(cat){
+ const sec=document.createElement("div");sec.className="cat";sec.dataset.cat=cat;
+ sec.innerHTML="<h3>"+CATS[cat]+"</h3>";
+ const grid=document.createElement("div");grid.className="grid";
+ BOOKS.filter(b=>b[0]===cat).forEach(function(b){
+  const card=document.createElement("article");card.className="card";card.dataset.cat=cat;
+  const cover=b[4]?'<div class="cover"><img src="'+b[4]+'" alt="Capa do ebook '+b[1]+'" loading="lazy"></div>':'<div class="cover renda"><span class="tag">ASCENSÃO DIGITALL</span><b>Renda Extra<br>na Prática</b><span>Ideias e passos para gerar renda</span></div>';
+  card.innerHTML=cover+'<div class="body"><span class="catlabel">'+CATS[cat]+'</span><h4>'+b[1]+'</h4><div class="price"><small>Pagamento único</small>R$ '+b[2]+'</div><a class="buy" href="https://pay.kiwify.com.br/'+b[3]+'" target="_blank" rel="noopener">Comprar na Kiwify</a></div>';
+  grid.appendChild(card);
+ });
+ sec.appendChild(grid);catalog.appendChild(sec);
+});
+function addFilter(key,label){
+ const btn=document.createElement("button");btn.className="filter"+(key==="todos"?" active":"");btn.textContent=label;btn.dataset.filter=key;
+ btn.addEventListener("click",function(){
+  filters.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===btn));
+  let shown=0;
+  catalog.querySelectorAll(".cat").forEach(function(sec){
+   const show=key==="todos"||sec.dataset.cat===key;sec.hidden=!show;
+   if(show)shown+=sec.querySelectorAll(".card").length;
+  });
+  count.textContent="Mostrando "+shown+" de "+BOOKS.length+" ebooks"+(key==="todos"?"":" em "+CATS[key])+".";
+ });
+ filters.appendChild(btn);
+}
+addFilter("todos","Todos (29)");
+Object.keys(CATS).forEach(k=>addFilter(k,CATS[k]+" ("+BOOKS.filter(b=>b[0]===k).length+")"));
+count.textContent="Mostrando "+BOOKS.length+" de "+BOOKS.length+" ebooks.";
 </script>
 </body>
 </html>
-<style>
-h1{font-weight:900;letter-spacing:-1px;text-shadow:0 6px 34px rgba(212,175,55,.25)}h1 span{background:linear-gradient(120deg,#a87f14,#f3d36b 45%,#fff2b8 55%,#d4af37);-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-weight:800;letter-spacing:-.5px}.card,.benefit,.step,.secure{backdrop-filter:blur(6px)}.btn{position:relative;overflow:hidden}.btn:after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}.btn:hover:after{left:130%}
-section{padding:56px 0}.price{color:var(--gold2);text-shadow:0 4px 20px rgba(212,175,55,.35)}
-</style>
-<style>
-.cover-renda{height:auto;min-height:260px;padding:28px 24px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;text-align:left;background:linear-gradient(145deg,#04101f,#0a2a4a 60%,#123f63);border-bottom:4px solid var(--gold)}
-.cover-renda .cover-kicker{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
-.cover-renda strong{color:#fff;font-size:38px;line-height:1.05;letter-spacing:-.5px}
-.cover-renda small{color:#dbe7f5;font-size:15px;line-height:1.45}
-.cover-renda .cover-chart{color:var(--gold);font-size:44px;line-height:1;font-weight:900}
-.extras{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px;color:#dbe7f5;font-size:14px;line-height:1.4}
-.price small{display:block;color:#b8c7da;font-size:13px;font-weight:600;margin-top:4px}
-</style>
-<script>
-(function(){var first=document.querySelector('.card');if(!first||document.getElementById('renda-extra'))return;var art=document.createElement('article');art.className='card';art.id='renda-extra';art.innerHTML='<span class="tag">Disponível</span><div class="cover-renda" role="img" aria-label="Capa do ebook Renda Extra na Prática"><span class="cover-kicker">Guia prático</span><strong>Renda Extra<br>na Prática</strong><small>Como complementar sua renda com revenda, freelas e serviços — sem largar seu emprego</small><span class="cover-chart">↗</span></div><div style="padding:22px"><span style="color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase">Finanças</span><h3 style="margin:8px 0">Renda Extra na Prática</h3><p>Um plano realista, passo a passo, para quem trabalha o dia todo: revenda, freelas e serviços para complementar a renda — sem milagres e sem promessas milagrosas.</p><ul class="extras"><li>✓ Revenda, freelas e serviços, na prática</li><li>✓ Sem investimento inicial para começar</li><li>✓ Sem largar seu emprego</li><li>✓ Acesso imediato após a confirmação do pagamento</li><li>✓ Garantia de 7 dias</li></ul><div class="price">R$ 24,90<small>à vista no Pix ou boleto, ou em até 5x de R$ 5,51 no cartão</small></div><a class="btn" href="https://pay.kiwify.com.br/h3ZhOzm" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:16px">Quero meu acesso na Kiwify</a></div>';first.parentNode.insertBefore(art,first);})();
-</script>
-<script>
-(function(){var renda=document.getElementById('renda-extra');if(!renda)return;document.querySelectorAll('.card').forEach(function(c){if(c.id!=='renda-extra'&&c.textContent.indexOf('10 ideias práticas')>-1)c.remove();});if(document.getElementById('muse-pratica'))return;var art=document.createElement('article');art.className='card';art.id='muse-pratica';art.innerHTML='<span class="tag">Disponível</span><div class="cover">A</div><div style="padding:22px"><span style="color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase">Inteligência Artificial</span><h3 style="margin:8px 0">Muse na Prática</h3><p>Aprenda a usar o Muse no dia a dia para trabalhar mais rápido, organizar ideias e produzir conteúdo com qualidade — mesmo começando do zero.</p><ul class="extras"><li>✓ Acesso imediato após a confirmação do pagamento</li><li>✓ Leitura em qualquer dispositivo</li><li>✓ Garantia de 7 dias</li></ul><div class="price">R$ 24,90<small>pagamento via Kiwify</small></div><a class="btn" href="https://pay.kiwify.com.br/B4n9L4s" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:16px">Comprar na Kiwify</a></div>';renda.parentNode.insertBefore(art,renda);})();
-</script>
-<script>document.querySelectorAll('.card').forEach(function(c){if(c.id!=='renda-extra'&&c.textContent.indexOf('Ideias e caminhos práticos')>-1)c.remove();});</script>
-<style>#renda-extra,#muse-pratica{background:linear-gradient(180deg,#0a2242,#071426);color:#fff;text-align:left;overflow:hidden}#renda-extra h3,#muse-pratica h3{color:#fff}#renda-extra p,#muse-pratica p{color:#dbe7f5}.extras{text-align:left}</style>
-<style>.cover-has-img{height:auto!important;padding:0;margin-top:34px;overflow:hidden;background:#071a33}.cover-img{display:block;width:100%;height:auto;object-fit:contain}</style><script>(function(){function setCover(card,src,alt){if(!card)return;var c=card.querySelector('.cover');if(!c)return;c.innerHTML='<img class="cover-img" src="'+src+'" alt="'+alt+'">';c.classList.add('cover-has-img');}setCover(document.getElementById('muse-pratica'),'media-generation-capa-vertical-premium-de-ebook-0-3a707f68-988e-432f-835b-7638633b7306.webp','Capa do ebook Muse na Prática');document.querySelectorAll('.card').forEach(function(card){var h=card.querySelector('h3');if(h&&h.textContent.trim()==='Emagrecimento na Prática')setCover(card,'media-generation-capa-vertical-premium-de-ebook-0-44a5804a-acd2-4520-8b73-a0965dbf9afd.webp','Capa do ebook Emagrecimento na Prática');});})();</script>
-<style>.cover-marketing{padding:0!important;background:#06182f}.cover-marketing img{width:100%;height:100%;object-fit:contain;display:block}</style>
-<script>
-(function(){
-var cards=[].slice.call(document.querySelectorAll('#ebooks .card'));
-var em=cards.find(function(c){return c.textContent.indexOf('Emagrecimento na Prática')>-1;});
-if(em){em.querySelector('.tag').textContent='Disponível';em.querySelector('.price').innerHTML='R$ 24,90 <small>pagamento via Kiwify</small>';var b=em.querySelector('.btn');b.textContent='Comprar na Kiwify';b.href='https://pay.kiwify.com.br/A2vVebq';b.target='_blank';b.rel='noopener';em.querySelectorAll('li').forEach(function(li){if(li.textContent.indexOf('Lançamento')>-1)li.textContent='✓ Disponível para compra na Kiwify';});}
-if(!cards.some(function(c){return c.textContent.indexOf('Marketing Digital na Prática')>-1;})){
-var card=document.createElement('article');card.className='card reveal in';
-card.innerHTML='<div class="cover cover-marketing"><img src="Marketing-Digital-na-Pratica-Capa.png" alt="Capa do ebook Marketing Digital na Prática"></div><span class="tag">Disponível</span><h3>Marketing Digital na Prática</h3><p>Um guia introdutório e prático para entender os fundamentos do marketing digital, organizar sua presença nas redes sociais e dar os primeiros passos com mais clareza — sem promessas de resultados rápidos ou garantidos.</p><ul><li>✓ Fundamentos do marketing digital</li><li>✓ Conteúdo e presença nas redes sociais</li><li>✓ Primeiros passos de forma organizada</li><li>✓ Leitura digital, no seu ritmo</li></ul><div class="price">R$ 24,90 <small>pagamento via Kiwify</small></div><a class="btn" href="https://pay.kiwify.com.br/FOsM6K0" target="_blank" rel="noopener">Comprar na Kiwify</a>';
-document.querySelector('#ebooks .grid').appendChild(card);}
-document.querySelectorAll('.faq p').forEach(function(p){if(p.textContent.indexOf('Os preços variam')>-1)p.textContent='Os preços variam por título. Emagrecimento na Prática e Marketing Digital na Prática custam R$ 24,90 cada. Confira o valor atualizado em cada card e na página de pagamento da Kiwify.';});
-setTimeout(function(){var s=document.querySelectorAll('.stat b');if(s[0])s[0].textContent='4';if(s[1])s[1].textContent='4';},1100);
-})();
-</script>
-<style>.cover-marketing{height:auto!important;aspect-ratio:3/4}</style>
-</style>
-<script>setTimeout(function(){document.querySelectorAll('.faq p').forEach(function(p){if(p.textContent.indexOf('em breve')>-1)p.textContent='Os preços variam por título. Emagrecimento na Prática e Marketing Digital na Prática custam R$ 24,90 cada. Confira o valor atualizado em cada card e na página de pagamento da Kiwify.';});var els=[].slice.call(document.querySelectorAll('b,strong,span,div'));els.forEach(function(el){if(el.children.length===0&&el.parentElement&&el.parentElement.textContent.indexOf('Ebooks no catálogo')>-1)el.textContent='4';if(el.children.length===0&&el.parentElement&&el.parentElement.textContent.indexOf('Disponíveis agora')>-1)el.textContent='4';});},1300);</script>
-<script>setTimeout(function(){document.querySelectorAll('p').forEach(function(p){if(p.textContent.indexOf('em breve')>-1&&p.textContent.indexOf('R$')>-1)p.textContent='Os preços variam por título. Emagrecimento na Prática e Marketing Digital na Prática custam R$ 24,90 cada. Confira o valor atualizado em cada card e na página de pagamento da Kiwify.';});document.querySelectorAll('.stats *').forEach(function(el){var t=el.parentElement?el.parentElement.textContent:'';if(el.children.length===0&&(t.indexOf('ebooks na coleção')>-1||t.indexOf('disponíveis agora')>-1)&&/^[0-9]+$/.test(el.textContent.trim()))el.textContent='4';});},1500);</script>
-<script>var _n=0,_i=setInterval(function(){document.querySelectorAll('.stats *').forEach(function(el){if(el.children.length===0&&/^[0-9]+$/.test(el.textContent.trim()))el.textContent='4';});if(++_n>12)clearInterval(_i);},500);</script>
