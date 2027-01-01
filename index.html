@@ -103,3 +103,19 @@ section{padding:56px 0}.price{color:var(--gold2);text-shadow:0 4px 20px rgba(212
 <script>document.querySelectorAll('.card').forEach(function(c){if(c.id!=='renda-extra'&&c.textContent.indexOf('Ideias e caminhos práticos')>-1)c.remove();});</script>
 <style>#renda-extra,#muse-pratica{background:linear-gradient(180deg,#0a2242,#071426);color:#fff;text-align:left;overflow:hidden}#renda-extra h3,#muse-pratica h3{color:#fff}#renda-extra p,#muse-pratica p{color:#dbe7f5}.extras{text-align:left}</style>
 <style>.cover-has-img{height:auto!important;padding:0;margin-top:34px;overflow:hidden;background:#071a33}.cover-img{display:block;width:100%;height:auto;object-fit:contain}</style><script>(function(){function setCover(card,src,alt){if(!card)return;var c=card.querySelector('.cover');if(!c)return;c.innerHTML='<img class="cover-img" src="'+src+'" alt="'+alt+'">';c.classList.add('cover-has-img');}setCover(document.getElementById('muse-pratica'),'media-generation-capa-vertical-premium-de-ebook-0-3a707f68-988e-432f-835b-7638633b7306.webp','Capa do ebook Muse na Prática');document.querySelectorAll('.card').forEach(function(card){var h=card.querySelector('h3');if(h&&h.textContent.trim()==='Emagrecimento na Prática')setCover(card,'media-generation-capa-vertical-premium-de-ebook-0-44a5804a-acd2-4520-8b73-a0965dbf9afd.webp','Capa do ebook Emagrecimento na Prática');});})();</script>
+<style>.cover-marketing{padding:0!important;background:#06182f}.cover-marketing img{width:100%;height:100%;object-fit:contain;display:block}</style>
+<script>
+(function(){
+var cards=[].slice.call(document.querySelectorAll('#ebooks .card'));
+var em=cards.find(function(c){return c.textContent.indexOf('Emagrecimento na Prática')>-1;});
+if(em){em.querySelector('.tag').textContent='Disponível';em.querySelector('.price').innerHTML='R$ 24,90 <small>pagamento via Kiwify</small>';var b=em.querySelector('.btn');b.textContent='Comprar na Kiwify';b.href='https://pay.kiwify.com.br/A2vVebq';b.target='_blank';b.rel='noopener';em.querySelectorAll('li').forEach(function(li){if(li.textContent.indexOf('Lançamento')>-1)li.textContent='✓ Disponível para compra na Kiwify';});}
+if(!cards.some(function(c){return c.textContent.indexOf('Marketing Digital na Prática')>-1;})){
+var card=document.createElement('article');card.className='card reveal in';
+card.innerHTML='<div class="cover cover-marketing"><img src="Marketing-Digital-na-Pratica-Capa.png" alt="Capa do ebook Marketing Digital na Prática"></div><span class="tag">Disponível</span><h3>Marketing Digital na Prática</h3><p>Um guia introdutório e prático para entender os fundamentos do marketing digital, organizar sua presença nas redes sociais e dar os primeiros passos com mais clareza — sem promessas de resultados rápidos ou garantidos.</p><ul><li>✓ Fundamentos do marketing digital</li><li>✓ Conteúdo e presença nas redes sociais</li><li>✓ Primeiros passos de forma organizada</li><li>✓ Leitura digital, no seu ritmo</li></ul><div class="price">R$ 24,90 <small>pagamento via Kiwify</small></div><a class="btn" href="https://pay.kiwify.com.br/FOsM6K0" target="_blank" rel="noopener">Comprar na Kiwify</a>';
+document.querySelector('#ebooks .grid').appendChild(card);}
+document.querySelectorAll('.faq p').forEach(function(p){if(p.textContent.indexOf('Os preços variam')>-1)p.textContent='Os preços variam por título. Emagrecimento na Prática e Marketing Digital na Prática custam R$ 24,90 cada. Confira o valor atualizado em cada card e na página de pagamento da Kiwify.';});
+setTimeout(function(){var s=document.querySelectorAll('.stat b');if(s[0])s[0].textContent='4';if(s[1])s[1].textContent='4';},1100);
+})();
+</script>
+<style>.cover-marketing{height:auto!important;aspect-ratio:3/4}</style>
+</style>
