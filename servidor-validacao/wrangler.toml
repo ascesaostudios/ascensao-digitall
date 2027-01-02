@@ -1,0 +1,25 @@
+# Worker de verificação de e-mail — Ascensão Digitall
+# Deploy: ver README.md desta pasta. NENHUMA chave neste arquivo:
+# a chave da Resend entra só como secret (wrangler secret put).
+name = "validacao-email-ascensao-digitall"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Remetente verificado na Resend (domínio próprio verificado — ver README).
+# PENDÊNCIA: preencher com o remetente real, ex.: "Ascensão Digitall <suporte@seudominio.com.br>"
+EMAIL_FROM = ""
+# Origens que podem chamar o Worker (site oficial + teste local opcional).
+ALLOWED_ORIGINS = "https://ascesaostudios.github.io"
+
+# KV onde ficam hash do código (10 min) e contadores de limite.
+# PENDÊNCIA: criar com `npx wrangler kv namespace create VALIDACAO_KV`
+# e colar aqui o id retornado (id não é segredo).
+[[kv_namespaces]]
+binding = "VALIDACAO_KV"
+id = "PREENCHER_ID_KV"
+
+# Secrets (NÃO escrever aqui; usar `npx wrangler secret put NOME`):
+#   RESEND_API_KEY  — chave da Resend (obrigatória)
+#   CODIGO_PEPPER   — texto aleatório longo p/ reforçar o hash (opcional)

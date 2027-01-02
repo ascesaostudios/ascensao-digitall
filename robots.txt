@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://ascesaostudios.github.io/ascensao-digitall/sitemap.xml
