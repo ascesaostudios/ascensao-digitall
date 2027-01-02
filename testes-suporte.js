@@ -59,6 +59,37 @@ const fonte=fs.readFileSync(path.join(__dirname,"assets/js/assistente.js"),"utf8
 const botaoOk=fonte.includes('"Falar no Instagram"')&&A.INSTAGRAM_URL==="https://www.instagram.com/ascensao.digitall/"
   &&fonte.includes('a.target="_blank"')&&fonte.includes("ad-chat-insta");
 
+// 5) Formulário humano: detecção, validação, mensagem, botão travado
+const humanoTestes=[];
+const detectaSim=["quero falar com um atendente","preciso de um especialista","quero falar com um humano",
+ "falar com alguém por favor","quero uma pessoa real","atendimento humano","chama um atendente",
+ "quero falar com uma pessoa","me transfere para um humano","falar com o responsável"];
+const detectaNao=["posso comprar para outra pessoa?","como falo com a loja?","qual o horário de atendimento?",
+ "preço do Renda Extra","posso emprestar pra um amigo?","vocês atendem de madrugada?"];
+detectaSim.forEach(p=>humanoTestes.push({nome:"detecta: "+p,ok:A.querHumano(p)===true&&norm(A.responder(p,prods)).includes("formulario")}));
+detectaNao.forEach(p=>humanoTestes.push({nome:"não detecta: "+p,ok:A.querHumano(p)===false}));
+const valido={nome:"Maria Silva",telefone:"11 99999-8888",email:"maria@email.com",duvida:"Não recebi meu ebook"};
+humanoTestes.push({nome:"formulário válido libera",ok:A.validarFormulario(valido).ok===true});
+humanoTestes.push({nome:"telefone +55 válido",ok:A.validarFormulario({...valido,telefone:"+55 11 99999-8888"}).ok===true});
+humanoTestes.push({nome:"telefone fixo 10 dígitos válido",ok:A.validarFormulario({...valido,telefone:"11 3333-4444"}).ok===true});
+[["nome vazio",{...valido,nome:""},"nome"],["telefone vazio",{...valido,telefone:""},"telefone"],
+ ["telefone curto",{...valido,telefone:"9999"},"telefone"],["telefone repetido",{...valido,telefone:"11 11111-1111"},"telefone"],
+ ["e-mail vazio",{...valido,email:""},"email"],["e-mail inválido",{...valido,email:"maria@"},"email"],
+ ["dúvida vazia",{...valido,duvida:""},"duvida"],["dúvida curta",{...valido,duvida:"oi"},"duvida"],
+ ["tudo vazio",{},"nome"]].forEach(([nome,dados,campo])=>{
+ const v=A.validarFormulario(dados);
+ humanoTestes.push({nome:"bloqueia: "+nome,ok:v.ok===false&&!!v.erros[campo]});});
+const msg=A.montarMensagem(valido);
+humanoTestes.push({nome:"mensagem com 4 campos",ok:["Maria Silva","11 99999-8888","maria@email.com","Não recebi meu ebook"].every(t=>msg.includes(t))});
+humanoTestes.push({nome:"botão Enviar no direct nasce travado e destrava por validação",
+ ok:fonte.includes('disabled>Enviar no direct')&&fonte.includes("enviarBtn.disabled=!ok")
+   &&fonte.includes('addEventListener("input",atualizarBotao)')});
+humanoTestes.push({nome:"4 campos obrigatórios no formulário",
+ ok:["nome","telefone","email","duvida"].every(c=>fonte.includes('name="'+c+'" required'))});
+humanoTestes.push({nome:"sem envio a servidor / sem promessa de recebimento",
+ ok:fonte.includes("não são enviados a nenhum servidor")&&fonte.includes("nada foi enviado ainda")});
+const humanoPass=humanoTestes.filter(t=>t.ok).length;
+
 let pass=0;const falhas=[],resultados=[];
 cenarios.forEach((c,i)=>{
  const r=A.responder(c.pergunta,prods);
@@ -68,6 +99,7 @@ cenarios.forEach((c,i)=>{
 });
 const rel={data:new Date().toISOString(),base_perguntas:A.BASE.length,cenarios:cenarios.length,
  pass,fail:cenarios.length-pass,botao_fallback_instagram:botaoOk,
+ formulario_humano:{total:humanoTestes.length,pass:humanoPass,testes:humanoTestes},
  por_tipo:{},falhas,resultados};
 ["base-exata","parafrase","produto","borda"].forEach(t=>{
  const s=resultados.filter(r=>r.tipo===t);rel.por_tipo[t]={total:s.length,pass:s.filter(r=>r.ok).length};});
@@ -76,12 +108,15 @@ fs.writeFileSync(path.join(__dirname,"relatorios/testes-suporte.json"),JSON.stri
 let md="# Testes do assistente de suporte — 200 cenários\n\n"
  +"- Base: **"+A.BASE.length+" perguntas/respostas** (compra 12, pagamento 12, entrega 10, acesso 12, reembolso 10, leitura 10, conta 10, segurança 10, produtos 14)\n"
  +"- Resultado: **"+pass+"/200 pass, "+(200-pass)+" fail**\n"
- +"- Botão clicável “Falar no Instagram” no fallback: **"+(botaoOk?"OK":"FALHOU")+"** ("+A.INSTAGRAM_URL+")\n\n"
+ +"- Botão clicável “Falar no Instagram” no fallback: **"+(botaoOk?"OK":"FALHOU")+"** ("+A.INSTAGRAM_URL+")\n"
+ +"- Formulário humano (atendente/especialista/humano/pessoa): **"+humanoPass+"/"+humanoTestes.length+" pass** — detecção, validação dos 4 campos obrigatórios, botão “Enviar no direct” travado até tudo válido, mensagem preparada para colar no Instagram sem envio a servidor\n\n"
  +"| Tipo | Pass/Total |\n|---|---|\n"
  +Object.entries(rel.por_tipo).map(([t,v])=>"| "+t+" | "+v.pass+"/"+v.total+" |").join("\n")+"\n";
 if(falhas.length){md+="\n## Falhas\n\n"+falhas.map(f=>"- #"+f.n+" ["+f.tipo+"] “"+f.pergunta+"” → “"+f.resposta+"” (esperado conter: "+f.esperado+")").join("\n")+"\n";}
 else md+="\nSem falhas.\n";
 fs.writeFileSync(path.join(__dirname,"relatorios/testes-suporte.md"),md);
-console.log(pass+"/200 pass, "+(200-pass)+" fail; botão fallback:",botaoOk?"OK":"FALHOU");
+console.log(pass+"/200 pass, "+(200-pass)+" fail; botão fallback:",botaoOk?"OK":"FALHOU",
+ "; formulário humano:",humanoPass+"/"+humanoTestes.length);
 falhas.forEach(f=>console.log("FAIL #"+f.n,f.tipo,JSON.stringify(f.pergunta),"=>",f.resposta.slice(0,120),"| esperado:",f.esperado));
-process.exit(falhas.length||!botaoOk?1:0);
+humanoTestes.filter(t=>!t.ok).forEach(t=>console.log("FAIL humano:",t.nome));
+process.exit(falhas.length||!botaoOk||humanoPass!==humanoTestes.length?1:0);

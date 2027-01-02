@@ -150,8 +150,45 @@ function pontuarBase(q){
  });
  return {entrada:best,pontos:score};
 }
+// Pedido de atendimento humano -> formulário no chat (nome/telefone/
+// e-mail/dúvida). Nada é enviado a servidor: a mensagem é preparada
+// para a pessoa copiar e colar no direct do Instagram.
+function querHumano(pergunta){
+ var q=norm(pergunta);
+ if(!q)return false;
+ if(/\b(atendente|especialista|humano|humana)\b/.test(q))return true;
+ if(/falar com (alguem|uma pessoa|pessoa|o responsavel|a responsavel|a loja|o dono|a dona|voces)\b/.test(q))return true;
+ if(/\bpessoa (real|de verdade)\b/.test(q))return true;
+ if(/\b(quero|preciso de|chama|chamar|me passa|me transfere para|transfere para) (um |uma )?(pessoa|alguem)\b/.test(q))return true;
+ if(/atendimento (real|de verdade|com pessoa|personalizado)\b/.test(q))return true;
+ if(/\balguem (pode me atender|para me atender|me atende)\b/.test(q))return true;
+ return false;
+}
+function validarFormulario(d){
+ d=d||{};
+ var nome=String(d.nome||"").trim(),telefone=String(d.telefone||"").trim(),
+     email=String(d.email||"").trim(),duvida=String(d.duvida||"").trim(),erros={};
+ if(nome.length<2||!/[a-zA-ZÀ-ÿ]/.test(nome))erros.nome="Informe seu nome.";
+ var digitos=telefone.replace(/\D/g,"");
+ if(digitos.length===12||digitos.length===13){if(digitos.indexOf("55")!==0)erros.telefone="Confira o telefone com DDD.";}
+ else if(digitos.length!==10&&digitos.length!==11)erros.telefone="Informe um telefone válido com DDD (ex.: 11 99999-9999).";
+ if(!erros.telefone&&/^(\d)\1+$/.test(digitos))erros.telefone="Informe um telefone válido com DDD.";
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))erros.email="Informe um e-mail válido.";
+ if(duvida.length<5)erros.duvida="Descreva sua dúvida (mínimo 5 caracteres).";
+ return {ok:Object.keys(erros).length===0,erros:erros};
+}
+function montarMensagem(d){
+ d=d||{};
+ return "Olá, Ascensão Digitall! Quero falar com um atendente.\n\n"
+  +"Nome: "+String(d.nome||"").trim()+"\n"
+  +"Telefone: "+String(d.telefone||"").trim()+"\n"
+  +"E-mail: "+String(d.email||"").trim()+"\n"
+  +"Dúvida: "+String(d.duvida||"").trim();
+}
+var HUMANO="Claro! Preencha o formulário aqui no chat (nome, telefone, e-mail e dúvida). Ao enviar, preparo a mensagem para você copiar e colar no direct do "+INSTA+" — nada é enviado automaticamente.";
 function responder(pergunta,prods){
  var q=norm(pergunta);
+ if(querHumano(pergunta))return HUMANO;
  if(!q)return "Escreva sua dúvida sobre um ebook, preço, pagamento, entrega, acesso ou reembolso.";
  if(/^(oi|ola|bom dia|boa tarde|boa noite|ajuda|menu)$/.test(q))
   return "Olá! Sou o assistente automático da Ascensão Digitall. Pergunte sobre um ebook, preço, Pix, entrega, acesso ou reembolso.";
@@ -172,7 +209,7 @@ function responder(pergunta,prods){
  if(p)return p.nome+" — R$ "+p.preco+" (pagamento único). "+p.descricao+" Comprar: "+p.checkout;
  return FALLBACK;
 }
-if(typeof module!=="undefined"&&module.exports){module.exports={responder:responder,BASE:BASE,FALLBACK:FALLBACK,INSTAGRAM_URL:INSTAGRAM_URL};return;}
+if(typeof module!=="undefined"&&module.exports){module.exports={responder:responder,BASE:BASE,FALLBACK:FALLBACK,INSTAGRAM_URL:INSTAGRAM_URL,querHumano:querHumano,validarFormulario:validarFormulario,montarMensagem:montarMensagem,HUMANO:HUMANO};return;}
 // ---- Widget ----
 var script=document.currentScript,base=script?script.src.replace(/assets\/js\/assistente\.js.*$/,""):"";
 var prods=[];
@@ -200,14 +237,75 @@ function add(txt,cls){
  }
  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
 }
+function abrirFormularioHumano(){
+ var existente=msgs.querySelector(".ad-human-form");
+ if(existente){existente.querySelector("input").focus();msgs.scrollTop=msgs.scrollHeight;return;}
+ add(HUMANO,"bot");
+ var f=document.createElement("form");f.className="ad-msg bot ad-human-form";f.noValidate=true;
+ f.innerHTML='<b>Falar com atendente</b>'
+  +'<label>Nome *<input name="nome" required autocomplete="name" placeholder="Seu nome"></label><small data-erro="nome"></small>'
+  +'<label>Telefone (com DDD) *<input name="telefone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="11 99999-9999"></label><small data-erro="telefone"></small>'
+  +'<label>E-mail *<input name="email" required type="email" autocomplete="email" placeholder="voce@email.com"></label><small data-erro="email"></small>'
+  +'<label>Sua dúvida *<textarea name="duvida" required rows="3" placeholder="Conte sua dúvida (se for compra, o nome do ebook)"></textarea></label><small data-erro="duvida"></small>'
+  +'<p class="ad-human-note">Seus dados não são enviados a nenhum servidor: ao enviar, a mensagem é preparada aqui para você copiar e colar no direct do Instagram. Nunca informe senha, código de verificação ou dados do cartão.</p>'
+  +'<button type="submit" class="ad-chat-insta" disabled>Enviar no direct</button>';
+ msgs.appendChild(f);msgs.scrollTop=msgs.scrollHeight;
+ var enviarBtn=f.querySelector('button[type="submit"]');
+ function atualizarBotao(){
+  var ok=validarFormulario({nome:f.nome.value,telefone:f.telefone.value,email:f.email.value,duvida:f.duvida.value}).ok;
+  enviarBtn.disabled=!ok;
+  enviarBtn.setAttribute("aria-disabled",String(!ok));
+ }
+ ["nome","telefone","email","duvida"].forEach(function(campo){
+  f[campo].addEventListener("input",atualizarBotao);
+  f[campo].addEventListener("blur",function(){
+   var v=validarFormulario({nome:f.nome.value,telefone:f.telefone.value,email:f.email.value,duvida:f.duvida.value});
+   var erro=f.querySelector('[data-erro="'+campo+'"]');
+   erro.textContent=(f[campo].value.trim()&&v.erros[campo])?v.erros[campo]:"";
+   f[campo].setAttribute("aria-invalid",v.erros[campo]?"true":"false");
+  });
+ });
+ atualizarBotao();
+ f.querySelector("input").focus();
+ f.onsubmit=function(e){
+  e.preventDefault();
+  var dados={nome:f.nome.value,telefone:f.telefone.value,email:f.email.value,duvida:f.duvida.value};
+  var v=validarFormulario(dados),primeiro=null;
+  ["nome","telefone","email","duvida"].forEach(function(campo){
+   var erro=f.querySelector('[data-erro="'+campo+'"]'),campoEl=f[campo];
+   erro.textContent=v.erros[campo]||"";
+   campoEl.setAttribute("aria-invalid",v.erros[campo]?"true":"false");
+   if(v.erros[campo]&&!primeiro)primeiro=campoEl;
+  });
+  if(!v.ok){primeiro.focus();return;}
+  var texto=montarMensagem(dados);
+  window.open(INSTAGRAM_URL,"_blank","noopener,noreferrer");
+  var d=add("Mensagem preparada! Copie o texto abaixo e cole no direct do @ascensao.digitall. Atenção: nada foi enviado ainda — só chega à loja quando você enviar pelo Instagram.","bot");
+  var area=document.createElement("textarea");area.className="ad-human-msg";area.readOnly=true;area.rows=7;area.value=texto;
+  area.setAttribute("aria-label","Mensagem preparada para colar no Instagram");
+  var copiar=document.createElement("button");copiar.type="button";copiar.className="ad-chat-insta";copiar.textContent="Copiar mensagem";
+  copiar.onclick=function(){
+   function feito(){copiar.textContent="Copiado! Agora cole no Instagram";}
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).then(feito,function(){area.select();document.execCommand("copy");feito();});
+   else{area.select();document.execCommand("copy");feito();}
+  };
+  var abrir=document.createElement("a");abrir.href=INSTAGRAM_URL;abrir.target="_blank";abrir.rel="noopener noreferrer";
+  abrir.className="ad-chat-insta";abrir.textContent="Abrir Instagram para colar";
+  d.appendChild(area);d.appendChild(copiar);d.appendChild(document.createTextNode(" "));d.appendChild(abrir);
+  // Tenta copiar automaticamente; se o navegador bloquear, o botão resolve.
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).then(function(){copiar.textContent="Copiado! Agora cole no Instagram";},function(){});
+  f.remove();msgs.scrollTop=msgs.scrollHeight;
+ };
+}
 add("Olá! Sou o assistente automático da Ascensão Digitall. Pergunte sobre ebooks, preço, Pix, entrega ou reembolso.","bot");
-["Preço do Renda Extra","Como recebo o ebook?","Reembolso","Paguei no Pix e não recebi"].forEach(function(t){
+["Preço do Renda Extra","Como recebo o ebook?","Reembolso","Paguei no Pix e não recebi","Falar com atendente"].forEach(function(t){
  var c=document.createElement("button");c.type="button";c.textContent=t;
- c.onclick=function(){add(t,"user");add(responder(t,prods),"bot");};
+ c.onclick=function(){add(t,"user");if(querHumano(t))abrirFormularioHumano();else add(responder(t,prods),"bot");};
  box.querySelector(".ad-chat-chips").appendChild(c);});
 btn.onclick=function(){box.hidden=!box.hidden;btn.setAttribute("aria-expanded",String(!box.hidden));if(!box.hidden)input.focus();};
 box.querySelector(".ad-chat-head button").onclick=function(){box.hidden=true;btn.setAttribute("aria-expanded","false");};
 form.onsubmit=function(e){e.preventDefault();var v=input.value.trim();if(!v)return;input.value="";add(v,"user");
+ if(querHumano(v)){abrirFormularioHumano();return;}
  var ep=(window.AD_CONFIG||{}).ASSISTENTE_ENDPOINT;
  if(ep){var espera=add("Consultando…","bot");fetch(ep,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pergunta:v})})
   .then(function(r){return r.json();}).then(function(d){espera.remove();add(d.resposta||responder(v,prods),"bot");})

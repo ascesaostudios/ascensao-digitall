@@ -1,10 +1,144 @@
 {
-  "data": "2027-01-02T01:46:08.999Z",
+  "data": "2027-01-02T01:56:02.295Z",
   "base_perguntas": 100,
   "cenarios": 200,
   "pass": 200,
   "fail": 0,
   "botao_fallback_instagram": true,
+  "formulario_humano": {
+    "total": 32,
+    "pass": 32,
+    "testes": [
+      {
+        "nome": "detecta: quero falar com um atendente",
+        "ok": true
+      },
+      {
+        "nome": "detecta: preciso de um especialista",
+        "ok": true
+      },
+      {
+        "nome": "detecta: quero falar com um humano",
+        "ok": true
+      },
+      {
+        "nome": "detecta: falar com alguém por favor",
+        "ok": true
+      },
+      {
+        "nome": "detecta: quero uma pessoa real",
+        "ok": true
+      },
+      {
+        "nome": "detecta: atendimento humano",
+        "ok": true
+      },
+      {
+        "nome": "detecta: chama um atendente",
+        "ok": true
+      },
+      {
+        "nome": "detecta: quero falar com uma pessoa",
+        "ok": true
+      },
+      {
+        "nome": "detecta: me transfere para um humano",
+        "ok": true
+      },
+      {
+        "nome": "detecta: falar com o responsável",
+        "ok": true
+      },
+      {
+        "nome": "não detecta: posso comprar para outra pessoa?",
+        "ok": true
+      },
+      {
+        "nome": "não detecta: como falo com a loja?",
+        "ok": true
+      },
+      {
+        "nome": "não detecta: qual o horário de atendimento?",
+        "ok": true
+      },
+      {
+        "nome": "não detecta: preço do Renda Extra",
+        "ok": true
+      },
+      {
+        "nome": "não detecta: posso emprestar pra um amigo?",
+        "ok": true
+      },
+      {
+        "nome": "não detecta: vocês atendem de madrugada?",
+        "ok": true
+      },
+      {
+        "nome": "formulário válido libera",
+        "ok": true
+      },
+      {
+        "nome": "telefone +55 válido",
+        "ok": true
+      },
+      {
+        "nome": "telefone fixo 10 dígitos válido",
+        "ok": true
+      },
+      {
+        "nome": "bloqueia: nome vazio",
+        "ok": true
+      },
+      {
+        "nome": "bloqueia: telefone vazio",
+        "ok": true
+      },
+      {
+        "nome": "bloqueia: telefone curto",
+        "ok": true
+      },
+      {
+        "nome": "bloqueia: telefone repetido",
+        "ok": true
+      },
+      {
+        "nome": "bloqueia: e-mail vazio",
+        "ok": true
+      },
+      {
+        "nome": "bloqueia: e-mail inválido",
+        "ok": true
+      },
+      {
+        "nome": "bloqueia: dúvida vazia",
+        "ok": true
+      },
+      {
+        "nome": "bloqueia: dúvida curta",
+        "ok": true
+      },
+      {
+        "nome": "bloqueia: tudo vazio",
+        "ok": true
+      },
+      {
+        "nome": "mensagem com 4 campos",
+        "ok": true
+      },
+      {
+        "nome": "botão Enviar no direct nasce travado e destrava por validação",
+        "ok": true
+      },
+      {
+        "nome": "4 campos obrigatórios no formulário",
+        "ok": true
+      },
+      {
+        "nome": "sem envio a servidor / sem promessa de recebimento",
+        "ok": true
+      }
+    ]
+  },
   "por_tipo": {
     "base-exata": {
       "total": 100,
@@ -1487,7 +1621,7 @@
       "cat": null,
       "pergunta": "quero falar com um humano",
       "ok": true,
-      "resposta": "Pelo Instagram @ascensao.digitall (respondemos em dias úteis; não é atendimento 24h). Sou um assistente automático; para falar com uma pessoa da loja, chame por lá informando o ebook e o e-mail da compra."
+      "resposta": "Claro! Preencha o formulário aqui no chat (nome, telefone, e-mail e dúvida). Ao enviar, preparo a mensagem para você copiar e colar no direct do Instagram @ascensao.digitall (respondemos em dias úteis; não é atendimento 24h) — nada é enviado automaticamente."
     },
     {
       "n": 184,

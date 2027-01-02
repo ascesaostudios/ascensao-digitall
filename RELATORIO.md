@@ -132,3 +132,27 @@ inalterados.
   falhas de sinônimo/prioridade corrigidas e reexecutadas até
   200/200. Testes estruturais do site: 0 erros.
 - Não publicado nesta etapa (aguardando o agente pai/Maycon).
+
+## Formulário de atendimento humano no chat (01/01/2027)
+
+- Quando a pessoa pede atendente/especialista/humano/pessoa real/
+  "falar com alguém" (detecção por intenção em `querHumano`), o chat
+  abre formulário dentro da conversa com **Nome, Telefone (com DDD),
+  E-mail e Dúvida — todos obrigatórios**, com validação e erro por
+  campo. Chip "Falar com atendente" também abre. Não dispara em
+  "comprar para outra pessoa" nem "como falo com a loja?".
+- Botão **"Enviar no direct" nasce travado** e só libera quando os 4
+  campos estão completos e válidos (validação a cada digitação).
+- Ao enviar: mensagem é preparada e copiada (com botão "Copiar
+  mensagem" e texto visível para copiar manualmente) e o Instagram
+  @ascensao.digitall abre em nova aba para colar no direct.
+  **Nada é enviado a servidor** e o chat avisa que só chega à loja
+  quando a pessoa enviar pelo Instagram — sem promessa de recebimento.
+  Aviso para nunca informar senha/código/cartão.
+- Testes: homologação mantida **200/200** + **32/32** do formulário
+  (10 detecções, 6 não-detecções, válido/+55/fixo, 9 bloqueios,
+  mensagem com 4 campos, botão travado, obrigatórios, sem servidor)
+  em `testes-suporte.js`; evidências em `relatorios/testes-suporte.*`.
+  Testes estruturais do site: 0 erros. Sem teste de DOM automatizado
+  neste ambiente (sem jsdom) — conferir visual no navegador ao publicar.
+- Não publicado nesta etapa (aguardando o agente pai/Maycon).

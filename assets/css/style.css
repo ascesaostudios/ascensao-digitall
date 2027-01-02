@@ -93,3 +93,14 @@ body{font-size:17px}h1,h2,h3{letter-spacing:-.01em}
 .sr{position:absolute;left:-9999px}
 .ad-chat-insta{display:inline-block;margin-top:8px;background:var(--gold);color:var(--navy);font-weight:800;text-decoration:none;border-radius:999px;padding:9px 16px}
 .ad-chat-insta:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.ad-human-form{display:grid;gap:6px}
+.ad-human-form label{display:grid;gap:4px;font-weight:700;color:var(--navy)}
+.ad-human-form input,.ad-human-form textarea{padding:10px 12px;border:1.5px solid #b9c6d4;border-radius:10px;font-size:1rem;font-family:inherit;min-width:0;background:#fff;color:var(--ink)}
+.ad-human-form [aria-invalid="true"]{border-color:#b3261e}
+.ad-human-form small{color:#b3261e;min-height:0;font-size:.85rem}
+.ad-human-form small:empty{display:none}
+.ad-human-note{margin:4px 0;color:var(--muted);font-size:.85rem;line-height:1.45}
+.ad-human-form button[type="submit"]{border:0;cursor:pointer;justify-self:start}
+.ad-human-form button[type="submit"]:disabled{opacity:.45;cursor:not-allowed}
+.ad-human-msg{display:block;width:100%;margin:10px 0;padding:10px 12px;border:1.5px solid #b9c6d4;border-radius:10px;font-family:inherit;font-size:.95rem;box-sizing:border-box}
+button.ad-chat-insta{border:0;cursor:pointer;font-family:inherit;font-size:1rem}
