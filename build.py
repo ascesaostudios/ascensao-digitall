@@ -35,7 +35,7 @@ def head(title,desc,url,img,ld,depth):
 
 def header(depth,atual=''):
     p='../'*depth
-    items=[('','Início'),('catalogo/','Catálogo'),('sobre/','Sobre'),('faq/','Perguntas frequentes'),('contato/','Contato')]
+    items=[('','Início'),('catalogo/','Catálogo'),('sobre/','Sobre'),('faq/','Perguntas frequentes'),('suporte/','Suporte'),('contato/','Contato')]
     lis=''.join(f'<li><a href="{p}{u}"'+(' aria-current="page"' if u==atual else '')+f'>{n}</a></li>' for u,n in items)
     return f'''<body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -49,10 +49,11 @@ def footer(depth):
     p='../'*depth
     return f'''<footer><div class="wrap foot">
 <div><h3>Ascensão Digitall</h3><p>Ebooks práticos em português, sem promessa milagrosa. Marca: Ascensão Digitall. Editor: Maycon Vinícius de Oliveira Rodrigues.</p></div>
-<nav aria-label="Loja"><h3>Loja</h3><ul><li><a href="{p}catalogo/">Catálogo</a></li><li><a href="{p}sobre/">Sobre</a></li><li><a href="{p}faq/">Perguntas frequentes</a></li><li><a href="{p}contato/">Contato</a></li></ul></nav>
+<nav aria-label="Loja"><h3>Loja</h3><ul><li><a href="{p}catalogo/">Catálogo</a></li><li><a href="{p}sobre/">Sobre</a></li><li><a href="{p}faq/">Perguntas frequentes</a></li><li><a href="{p}suporte/">Suporte</a></li><li><a href="{p}contato/">Contato</a></li></ul></nav>
 <nav aria-label="Institucional"><h3>Institucional</h3><ul><li><a href="{p}privacidade/">Privacidade</a></li><li><a href="{p}termos/">Termos de uso</a></li><li><a href="{p}reembolso/">Reembolso</a></li></ul></nav>
 </div><div class="wrap"><p>Compras processadas pela Kiwify. Confira nome e preço no checkout antes de pagar.</p></div></footer>
 <script src="{p}assets/js/main.js" defer></script>
+<script src="{p}assets/js/assistente.js" defer></script>
 </body>
 </html>
 '''
@@ -100,7 +101,7 @@ for p in prods:
 <li><strong>Pagamento:</strong> Pix, cartão ou boleto, conforme disponibilidade no checkout</li>
 <li><strong>Reembolso:</strong> 7 dias, conforme a <a href="../../reembolso/">política da loja</a></li></ul>
 <a class="buy big" href="{p['checkout']}" target="_blank" rel="noopener" data-track="click_checkout" data-produto="{esc(p['nome'])}" data-preco="{p['preco']}">Comprar agora na Kiwify</a>
-<p class="note">Você será levado ao checkout oficial deste ebook na Kiwify. Confira nome e preço antes de pagar.</p></div>
+<p class="note">Você será levado ao checkout oficial deste ebook na Kiwify. Confira nome e preço antes de pagar. Dúvidas? Veja o <a href="../../suporte/">suporte</a>.</p></div>
 </div></div>
 <section class="psec"><div class="prose">
 <h2>Capítulos em destaque (do sumário)</h2>
@@ -119,7 +120,7 @@ for p in prods:
     open(os.path.join(d,'index.html'),'w').write(page)
 
 # sitemap
-urls=['','catalogo/','sobre/','faq/','contato/','privacidade/','termos/','reembolso/']+[f"produto/{p['slug']}/" for p in prods]
+urls=['','catalogo/','sobre/','faq/','suporte/','contato/','privacidade/','termos/','reembolso/']+[f"produto/{p['slug']}/" for p in prods]
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{BASE}{u}</loc></url>\n' for u in urls)+'</urlset>\n'
 open(os.path.join(ROOT,'sitemap.xml'),'w').write(sm)
 open(os.path.join(ROOT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')

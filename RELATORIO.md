@@ -91,3 +91,20 @@ inalterados.
 - Lighthouse: evidências anteriores em `relatorios/` (Home 98/100/100,
   Catálogo 95/98/100, Produto 100/100/100); nova execução neste ambiente
   falhou ao lançar o Chrome (sandbox), sem alterar os relatórios salvos.
+
+## Suporte + assistente automático (01/01/2027)
+
+- Página `/suporte/` com busca nas dúvidas (compra, entrega Kiwify,
+  Pix/cartão/boleto, reembolso 7 dias, leitura no celular, acesso e troca
+  de e-mail), botão Instagram @ascensao.digitall e links no menu/rodapé de
+  todas as páginas, home e produtos. Sem chat falso nem promessa 24h.
+- Chat "💬 Suporte" em todas as páginas: assistente **automático** com base
+  local (FAQ + `produtos.json` dos 29 ebooks), respostas por intenção
+  (preço/páginas/sumário/checkout por título, pagamento, entrega, reembolso,
+  acesso, troca de e-mail), fallback para o Instagram sem inventar.
+- IA externa futura: `AD_CONFIG.ASSISTENTE_ENDPOINT` em `config.js`
+  (servidor próprio guarda a chave; nenhuma chave no site). Vazio = local.
+- Testes: 9 perguntas conferidas (preço/páginas corretos, Pix não recebido,
+  reembolso, celular, troca de e-mail, sem garantia, fora da base →
+  fallback, humano → Instagram); estruturais 39 páginas, 0 erros;
+  sitemap com `/suporte/` (38 URLs).
