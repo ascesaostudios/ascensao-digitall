@@ -9,17 +9,24 @@ Como o site é estático (GitHub Pages), ele não pode guardar chave de
 API nem enviar e-mail. Quem faz isso é este Worker (gratuito nos planos
 free da Cloudflare e da Resend, dentro dos limites deles).
 
-## Estado atual: PENDENTE de configuração (01/01/2027)
+## Estado atual: Worker configurado (02/01/2027)
 
-Ainda **não existe** conta Resend/Cloudflare configurada nem domínio de
-envio verificado. Por isso:
+- Worker publicado em
+  `https://ascensao-digitall-validacao.mayconbari1.workers.dev`;
+- `/saude` respondeu `ok:true` e `configurado:true` após a implantação
+  do secret da Resend;
+- `VALIDACAO_EMAIL_ENDPOINT` em `assets/js/config.js` aponta para esse
+  Worker, sem nenhuma chave no site;
+- o formulário só libera **Enviar no direct** com os quatro campos
+  válidos e o e-mail verificado.
 
-- `VALIDACAO_EMAIL_ENDPOINT` em `assets/js/config.js` está **vazio**;
-- no formulário, o aviso "Verificação de e-mail ainda não ativada"
-  aparece e o botão **Enviar no direct não libera** (modo não
-  verificado não envia — de propósito, sem atalho).
+**Ressalva de entrega:** enquanto o remetente for
+`onboarding@resend.dev`, a Resend pode entregar somente para o e-mail
+do dono da conta. Para clientes em geral, ainda é necessário verificar
+um domínio próprio na Resend e trocar `EMAIL_FROM` para um remetente
+desse domínio, seguido de teste ponta a ponta.
 
-## O que falta para ativar (passo a passo)
+## Referência de ativação/manutenção
 
 1. **Domínio de envio na Resend** — criar conta gratuita em
    resend.com e verificar um domínio próprio (registros DNS que a

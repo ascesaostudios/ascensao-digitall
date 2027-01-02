@@ -4,11 +4,11 @@
 // enviado a terceiros; eventos ficam só no dataLayer local.
 // ASSISTENTE_ENDPOINT: URL de servidor próprio (guarda a chave da IA).
 // Vazio = assistente local. NUNCA coloque chave de API aqui.
-// VALIDACAO_EMAIL_ENDPOINT: URL do Worker Cloudflare de verificação de
-// e-mail (pasta servidor-validacao/; a chave da Resend fica só como
-// secret no Worker). Ex.: "https://validacao-email.<conta>.workers.dev"
-// PENDÊNCIA (01/01/2027): sem conta Resend/Cloudflare e sem domínio de
-// envio verificado, fica vazio de propósito — nesse modo o formulário de
-// atendente NÃO libera o botão "Enviar no direct" (e-mail não verificado
-// não envia). Preencher só depois do deploy e do teste do Worker.
-window.AD_CONFIG = { GA4_MEASUREMENT_ID: "", ASSISTENTE_ENDPOINT: "", VALIDACAO_EMAIL_ENDPOINT: "" };
+// VALIDACAO_EMAIL_ENDPOINT: URL pública do Worker Cloudflare de
+// verificação de e-mail. A chave da Resend fica somente como secret no
+// Worker; nunca coloque essa chave neste arquivo ou no site.
+window.AD_CONFIG = {
+  GA4_MEASUREMENT_ID: "",
+  ASSISTENTE_ENDPOINT: "",
+  VALIDACAO_EMAIL_ENDPOINT: "https://ascensao-digitall-validacao.mayconbari1.workers.dev"
+};

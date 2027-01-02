@@ -100,8 +100,8 @@ validacaoTestes.push({nome:"trocou o e-mail depois de verificar NÃO libera",ok:
 validacaoTestes.push({nome:"verificado mas campo inválido NÃO libera",ok:A.podeEnviarFormulario({...valido,telefone:"9999"},"maria@email.com")===false});
 validacaoTestes.push({nome:"mensagem marca e-mail verificado",ok:A.montarMensagem(valido,true).includes("maria@email.com (e-mail verificado)")&&!A.montarMensagem(valido).includes("verificado")});
 const configFonte=fs.readFileSync(path.join(__dirname,"assets/js/config.js"),"utf8");
-validacaoTestes.push({nome:"config: endpoint vazio = pendência declarada, sem chave no site",
- ok:configFonte.includes('VALIDACAO_EMAIL_ENDPOINT: ""')&&configFonte.includes("PENDÊNCIA")&&!/re_[A-Za-z0-9]{10,}/.test(configFonte+fonte)});
+validacaoTestes.push({nome:"config: endpoint Worker configurado, sem chave no site",
+ ok:configFonte.includes('VALIDACAO_EMAIL_ENDPOINT: "https://ascensao-digitall-validacao.mayconbari1.workers.dev"')&&!/re_[A-Za-z0-9]{10,}/.test(configFonte+fonte)});
 validacaoTestes.push({nome:"formulário: enviar código + campo código + selo verde",
  ok:fonte.includes("Enviar código para meu e-mail")&&fonte.includes('name="codigo"')
    &&fonte.includes("✓ E-mail verificado")&&fonte.includes("ad-verif-ok")});

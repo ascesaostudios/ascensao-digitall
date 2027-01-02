@@ -1,5 +1,5 @@
 {
-  "data": "2027-01-02T02:02:44.701Z",
+  "data": "2027-01-02T04:05:33.077Z",
   "base_perguntas": 100,
   "cenarios": 200,
   "pass": 200,
@@ -176,7 +176,7 @@
         "ok": true
       },
       {
-        "nome": "config: endpoint vazio = pendência declarada, sem chave no site",
+        "nome": "config: endpoint Worker configurado, sem chave no site",
         "ok": true
       },
       {
