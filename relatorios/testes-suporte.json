@@ -1,5 +1,5 @@
 {
-  "data": "2027-01-02T04:18:00.398Z",
+  "data": "2027-01-02T04:53:13.830Z",
   "base_perguntas": 100,
   "cenarios": 200,
   "pass": 200,
@@ -139,96 +139,52 @@
       }
     ]
   },
-  "validacao_email": {
-    "total": 22,
-    "pass": 22,
+  "sem_validacao_email": {
+    "total": 11,
+    "pass": 11,
     "testes": [
       {
-        "nome": "e-mail válido/inválido",
+        "nome": "formulário completo libera direct sem código",
         "ok": true
       },
       {
-        "nome": "código só 6 dígitos",
+        "nome": "campo inválido NÃO libera",
         "ok": true
       },
       {
-        "nome": "sem e-mail verificado NÃO libera direct",
+        "nome": "mensagem sem marca de e-mail verificado",
         "ok": true
       },
       {
-        "nome": "e-mail verificado + campos válidos libera",
+        "nome": "HUMANO não pede código",
         "ok": true
       },
       {
-        "nome": "verificado com caixa/espaço diferente libera",
+        "nome": "config sem endpoint de validação e sem chave no site",
         "ok": true
       },
       {
-        "nome": "trocou o e-mail depois de verificar NÃO libera",
+        "nome": "formulário sem campo/botões de código",
         "ok": true
       },
       {
-        "nome": "verificado mas campo inválido NÃO libera",
+        "nome": "botão direct destrava só por podeEnviarFormulario(dados())",
         "ok": true
       },
       {
-        "nome": "mensagem marca e-mail verificado",
+        "nome": "CSS sem estilos de verificação",
         "ok": true
       },
       {
-        "nome": "config: endpoint Worker configurado, sem chave no site",
+        "nome": "botão Instagram só quando IA não souber (fallback)",
         "ok": true
       },
       {
-        "nome": "formulário: enviar código + campo código + selo verde",
+        "nome": "resposta conhecida citando @ não é fallback (sem botão)",
         "ok": true
       },
       {
-        "nome": "formulário: botão direct exige podeEnviarFormulario",
-        "ok": true
-      },
-      {
-        "nome": "sem endpoint: aviso de pendência e não libera",
-        "ok": true
-      },
-      {
-        "nome": "selo verde no CSS",
-        "ok": true
-      },
-      {
-        "nome": "cliente configurado com endpoint",
-        "ok": true
-      },
-      {
-        "nome": "mock enviar-codigo: rota e e-mail normalizado",
-        "ok": true
-      },
-      {
-        "nome": "mock verificar errado",
-        "ok": true
-      },
-      {
-        "nome": "mock verificar certo",
-        "ok": true
-      },
-      {
-        "nome": "cliente barra e-mail inválido sem chamar servidor",
-        "ok": true
-      },
-      {
-        "nome": "sem endpoint: validacao_nao_configurada, sem chamada",
-        "ok": true
-      },
-      {
-        "nome": "falha de rede vira sem_conexao (não verifica)",
-        "ok": true
-      },
-      {
-        "nome": "remetente teste: mensagem clara, sem culpar e-mail",
-        "ok": true
-      },
-      {
-        "nome": "remetente/chave pendente: mensagem de configuração",
+        "nome": "privacidade sem código de verificação",
         "ok": true
       }
     ]
@@ -1715,7 +1671,7 @@
       "cat": null,
       "pergunta": "quero falar com um humano",
       "ok": true,
-      "resposta": "Claro! Preencha o formulário aqui no chat (nome, telefone, e-mail e dúvida) e verifique seu e-mail com o código que enviamos para ele. Ao enviar, preparo a mensagem para você copiar e colar no direct do Instagram @ascensao.digitall (respondemos em dias úteis; não é atendimento 24h) — nada é enviado automaticamente."
+      "resposta": "Claro! Preencha o formulário aqui no chat (nome, telefone, e-mail e dúvida). Com os 4 campos completos, o botão “Enviar no direct” libera: preparo a mensagem para você copiar e colar no direct do Instagram @ascensao.digitall (respondemos em dias úteis; não é atendimento 24h) — nada é enviado automaticamente."
     },
     {
       "n": 184,

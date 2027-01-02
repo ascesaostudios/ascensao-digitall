@@ -19,8 +19,7 @@ favicon.ico                 Favicon
 assets/css/style.css        Design system (cores oficiais)
 assets/js/main.js           Menu mobile + rastreamento de cliques
 assets/js/catalogo.js       Busca/filtros/ordenação (dados via fetch do JSON)
-assets/js/config.js         GA4/assistente/validação de e-mail (IDs/endpoints reais)
-servidor-validacao/         Worker Cloudflare + Resend: código de verificação de e-mail (ver README da pasta; pendente de conta/domínio)
+assets/js/config.js         GA4/assistente (IDs/endpoints reais)
 assets/js/analytics.js      GA4 com consentimento LGPD + eventos
 build.py                    Gera páginas de produto, sitemap e robots do JSON
 testes.py                   Testes estruturais (links, SEO, JSON-LD, segredos)

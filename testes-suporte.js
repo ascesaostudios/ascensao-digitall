@@ -57,7 +57,9 @@ if(A.BASE.length!==100){console.error("Base != 100:",A.BASE.length);process.exit
 // Botão clicável do fallback (verificação estrutural, fora dos 200)
 const fonte=fs.readFileSync(path.join(__dirname,"assets/js/assistente.js"),"utf8");
 const botaoOk=fonte.includes('"Falar no Instagram"')&&A.INSTAGRAM_URL==="https://www.instagram.com/ascensao.digitall/"
-  &&fonte.includes('a.target="_blank"')&&fonte.includes("ad-chat-insta");
+  &&fonte.includes('a.target="_blank"')&&fonte.includes("ad-chat-insta")
+  &&fonte.includes('if(cls==="bot"&&txt===FALLBACK)')
+  &&!fonte.includes('txt.indexOf("@ascensao.digitall")');
 
 // 5) Formulário humano: detecção, validação, mensagem, botão travado
 const humanoTestes=[];
@@ -87,66 +89,38 @@ humanoTestes.push({nome:"botão Enviar no direct nasce travado e destrava por va
 humanoTestes.push({nome:"4 campos obrigatórios no formulário",
  ok:["nome","telefone","email","duvida"].every(c=>fonte.includes('name="'+c+'" required'))});
 humanoTestes.push({nome:"nome/telefone/dúvida sem servidor / sem promessa de recebimento",
- ok:fonte.includes("Nome, telefone e dúvida não são enviados a nenhum servidor")&&fonte.includes("nada foi enviado ainda")});
+ ok:fonte.includes("Nome, telefone, e-mail e dúvida não são enviados a nenhum servidor")&&fonte.includes("nada foi enviado ainda")});
 
-// 6) Verificação de e-mail por código: gating + cliente mock + estrutura
+// 6) Sem verificação de e-mail por código (removida 02/01/2027):
+// formulário completo libera direto; botão Instagram só no fallback.
 const validacaoTestes=[];
-validacaoTestes.push({nome:"e-mail válido/inválido",ok:A.emailValido("maria@email.com")&&!A.emailValido("maria@")&&!A.emailValido("")});
-validacaoTestes.push({nome:"código só 6 dígitos",ok:A.codigoValido("123456")&&!A.codigoValido("12345")&&!A.codigoValido("12345a")});
-validacaoTestes.push({nome:"sem e-mail verificado NÃO libera direct",ok:A.podeEnviarFormulario(valido,"")===false&&A.podeEnviarFormulario(valido,null)===false});
-validacaoTestes.push({nome:"e-mail verificado + campos válidos libera",ok:A.podeEnviarFormulario(valido,"maria@email.com")===true});
-validacaoTestes.push({nome:"verificado com caixa/espaço diferente libera",ok:A.podeEnviarFormulario({...valido,email:" Maria@Email.com "},"maria@email.com")===true});
-validacaoTestes.push({nome:"trocou o e-mail depois de verificar NÃO libera",ok:A.podeEnviarFormulario({...valido,email:"outra@email.com"},"maria@email.com")===false});
-validacaoTestes.push({nome:"verificado mas campo inválido NÃO libera",ok:A.podeEnviarFormulario({...valido,telefone:"9999"},"maria@email.com")===false});
-validacaoTestes.push({nome:"mensagem marca e-mail verificado",ok:A.montarMensagem(valido,true).includes("maria@email.com (e-mail verificado)")&&!A.montarMensagem(valido).includes("verificado")});
+validacaoTestes.push({nome:"formulário completo libera direct sem código",ok:A.podeEnviarFormulario(valido)===true});
+validacaoTestes.push({nome:"campo inválido NÃO libera",ok:A.podeEnviarFormulario({...valido,telefone:"9999"})===false&&A.podeEnviarFormulario({...valido,email:"maria@"})===false&&A.podeEnviarFormulario({})===false});
+validacaoTestes.push({nome:"mensagem sem marca de e-mail verificado",ok:!A.montarMensagem(valido).includes("verificado")&&A.montarMensagem(valido).includes("maria@email.com")});
+validacaoTestes.push({nome:"HUMANO não pede código",ok:!norm(A.HUMANO).includes("codigo")&&norm(A.HUMANO).includes("4 campos completos")});
 const configFonte=fs.readFileSync(path.join(__dirname,"assets/js/config.js"),"utf8");
-validacaoTestes.push({nome:"config: endpoint Worker configurado, sem chave no site",
- ok:configFonte.includes('VALIDACAO_EMAIL_ENDPOINT: "https://ascensao-digitall-validacao.mayconbari1.workers.dev"')&&!/re_[A-Za-z0-9]{10,}/.test(configFonte+fonte)});
-validacaoTestes.push({nome:"formulário: enviar código + campo código + selo verde",
- ok:fonte.includes("Enviar código para meu e-mail")&&fonte.includes('name="codigo"')
-   &&fonte.includes("✓ E-mail verificado")&&fonte.includes("ad-verif-ok")});
-validacaoTestes.push({nome:"formulário: botão direct exige podeEnviarFormulario",
- ok:fonte.includes("var ok=podeEnviarFormulario(dados(),emailVerificadoPara)")&&fonte.includes("enviarBtn.disabled=!ok")});
-validacaoTestes.push({nome:"sem endpoint: aviso de pendência e não libera",
- ok:fonte.includes("Verificação de e-mail ainda não ativada")&&fonte.includes("cliente.configurado")});
+validacaoTestes.push({nome:"config sem endpoint de validação e sem chave no site",
+ ok:!configFonte.includes("VALIDACAO_EMAIL")&&!fonte.includes("VALIDACAO_EMAIL")&&!/re_[A-Za-z0-9]{10,}/.test(configFonte+fonte)});
+validacaoTestes.push({nome:"formulário sem campo/botões de código",
+ ok:!fonte.includes("Enviar código")&&!fonte.includes("Verificar código")&&!fonte.includes('name="codigo"')
+   &&!fonte.includes("E-mail verificado")&&!fonte.includes("ad-verif")&&!fonte.includes("criarClienteValidacao")});
+validacaoTestes.push({nome:"botão direct destrava só por podeEnviarFormulario(dados())",
+ ok:fonte.includes("var ok=podeEnviarFormulario(dados())")&&fonte.includes("enviarBtn.disabled=!ok")});
 const cssFonte=fs.readFileSync(path.join(__dirname,"assets/css/style.css"),"utf8");
-validacaoTestes.push({nome:"selo verde no CSS",ok:/\.ad-verif-ok\{[^}]*color:#137333/.test(cssFonte)});
-async function testesClienteMock(){
- const chamadas=[];
- const fetchMock=(url,opts)=>{chamadas.push({url,corpo:JSON.parse(opts.body)});
-  const okResp=url.endsWith("/verificar-codigo")&&JSON.parse(opts.body).codigo==="123456";
-  return Promise.resolve({ok:okResp||url.endsWith("/enviar-codigo"),status:okResp||url.endsWith("/enviar-codigo")?200:400,
-   json:()=>Promise.resolve(okResp?{ok:true,emailVerificado:"maria@email.com"}:url.endsWith("/enviar-codigo")?{ok:true}:{ok:false,erro:"codigo_incorreto"})});};
- const cliente=A.criarClienteValidacao("https://worker.exemplo/",fetchMock);
- validacaoTestes.push({nome:"cliente configurado com endpoint",ok:cliente.configurado===true});
- let r=await cliente.enviarCodigo(" Maria@Email.com ");
- validacaoTestes.push({nome:"mock enviar-codigo: rota e e-mail normalizado",
-  ok:r.ok===true&&chamadas[0].url==="https://worker.exemplo/enviar-codigo"&&chamadas[0].corpo.email==="maria@email.com"});
- r=await cliente.verificarCodigo("maria@email.com","000000");
- validacaoTestes.push({nome:"mock verificar errado",ok:r.ok===false&&r.erro==="codigo_incorreto"});
- r=await cliente.verificarCodigo("maria@email.com","123456");
- validacaoTestes.push({nome:"mock verificar certo",ok:r.ok===true&&r.emailVerificado==="maria@email.com"});
- r=await cliente.enviarCodigo("invalido");
- validacaoTestes.push({nome:"cliente barra e-mail inválido sem chamar servidor",ok:r.ok===false&&r.erro==="email_invalido"&&chamadas.length===3});
- const semEndpoint=A.criarClienteValidacao("",fetchMock);
- r=await semEndpoint.enviarCodigo("maria@email.com");
- validacaoTestes.push({nome:"sem endpoint: validacao_nao_configurada, sem chamada",
-  ok:semEndpoint.configurado===false&&r.ok===false&&r.erro==="validacao_nao_configurada"&&chamadas.length===3});
- const semRede=A.criarClienteValidacao("https://worker.exemplo",()=>Promise.reject(new Error("rede")));
- r=await semRede.verificarCodigo("maria@email.com","123456");
- validacaoTestes.push({nome:"falha de rede vira sem_conexao (não verifica)",ok:r.ok===false&&r.erro==="sem_conexao"});
- validacaoTestes.push({nome:"remetente teste: mensagem clara, sem culpar e-mail",
-  ok:A.mensagemErroEnvioCodigo({erro:"destinatario_restrito_remetente_teste"}).includes("modo de teste")});
- validacaoTestes.push({nome:"remetente/chave pendente: mensagem de configuração",
-  ok:A.mensagemErroEnvioCodigo({erro:"remetente_nao_verificado"}).includes("configuração pendente")
-  &&A.mensagemErroEnvioCodigo({erro:"chave_resend_invalida"}).includes("configuração pendente")});
-}
+validacaoTestes.push({nome:"CSS sem estilos de verificação",ok:!cssFonte.includes("ad-verif")&&!cssFonte.includes("ad-email-verif")});
+validacaoTestes.push({nome:"botão Instagram só quando IA não souber (fallback)",
+ ok:fonte.includes('if(cls==="bot"&&txt===FALLBACK)')&&!fonte.includes('txt.indexOf("@ascensao.digitall")')
+   &&A.responder("qual a previsão do tempo amanhã?",prods)===A.FALLBACK});
+validacaoTestes.push({nome:"resposta conhecida citando @ não é fallback (sem botão)",
+ ok:(()=>{const r=A.responder("qual o telefone do suporte?",prods);return r.includes("@ascensao.digitall")&&r!==A.FALLBACK;})()});
+const privFonte=fs.readFileSync(path.join(__dirname,"privacidade/index.html"),"utf8");
+validacaoTestes.push({nome:"privacidade sem código de verificação",
+ ok:!privFonte.includes("código de verificação")&&privFonte.includes("nenhum desses dados é enviado a servidor")});
 
 const humanoPass=humanoTestes.filter(t=>t.ok).length;
 
 let pass=0;const falhas=[],resultados=[];
-(async()=>{
-await testesClienteMock();
+(()=>{
 const validacaoPass=validacaoTestes.filter(t=>t.ok).length;
 cenarios.forEach((c,i)=>{
  const r=A.responder(c.pergunta,prods);
@@ -157,7 +131,7 @@ cenarios.forEach((c,i)=>{
 const rel={data:new Date().toISOString(),base_perguntas:A.BASE.length,cenarios:cenarios.length,
  pass,fail:cenarios.length-pass,botao_fallback_instagram:botaoOk,
  formulario_humano:{total:humanoTestes.length,pass:humanoPass,testes:humanoTestes},
- validacao_email:{total:validacaoTestes.length,pass:validacaoPass,testes:validacaoTestes},
+ sem_validacao_email:{total:validacaoTestes.length,pass:validacaoPass,testes:validacaoTestes},
  por_tipo:{},falhas,resultados};
 ["base-exata","parafrase","produto","borda"].forEach(t=>{
  const s=resultados.filter(r=>r.tipo===t);rel.por_tipo[t]={total:s.length,pass:s.filter(r=>r.ok).length};});
@@ -167,8 +141,8 @@ let md="# Testes do assistente de suporte — 200 cenários\n\n"
  +"- Base: **"+A.BASE.length+" perguntas/respostas** (compra 12, pagamento 12, entrega 10, acesso 12, reembolso 10, leitura 10, conta 10, segurança 10, produtos 14)\n"
  +"- Resultado: **"+pass+"/200 pass, "+(200-pass)+" fail**\n"
  +"- Botão clicável “Falar no Instagram” no fallback: **"+(botaoOk?"OK":"FALHOU")+"** ("+A.INSTAGRAM_URL+")\n"
- +"- Formulário humano (atendente/especialista/humano/pessoa): **"+humanoPass+"/"+humanoTestes.length+" pass** — detecção, validação dos 4 campos obrigatórios, botão “Enviar no direct” travado até tudo válido + e-mail verificado, mensagem preparada para colar no Instagram\n"
- +"- Verificação de e-mail por código: **"+validacaoPass+"/"+validacaoTestes.length+" pass** — gating (sem verificar não libera; trocou o e-mail, invalida), cliente mock enviar/verificar, pendência sem endpoint, selo verde. Worker: `node servidor-validacao/testes-validacao.mjs` (cenários mock, incl. remetente de teste/logo/diagnóstico seguro)\n\n"
+ +"- Formulário humano (atendente/especialista/humano/pessoa): **"+humanoPass+"/"+humanoTestes.length+" pass** — detecção, validação dos 4 campos obrigatórios, botão “Enviar no direct” travado até os 4 campos completos/válidos (sem código), mensagem preparada para colar no Instagram\n"
+ +"- Sem verificação de e-mail (removida 02/01/2027): **"+validacaoPass+"/"+validacaoTestes.length+" pass** — formulário completo libera direto, sem campo/botões de código, sem endpoint no config, privacidade atualizada e botão “Falar no Instagram” só no fallback (IA não souber)\n\n"
  +"| Tipo | Pass/Total |\n|---|---|\n"
  +Object.entries(rel.por_tipo).map(([t,v])=>"| "+t+" | "+v.pass+"/"+v.total+" |").join("\n")+"\n";
 if(falhas.length){md+="\n## Falhas\n\n"+falhas.map(f=>"- #"+f.n+" ["+f.tipo+"] “"+f.pergunta+"” → “"+f.resposta+"” (esperado conter: "+f.esperado+")").join("\n")+"\n";}
@@ -176,9 +150,9 @@ else md+="\nSem falhas.\n";
 fs.writeFileSync(path.join(__dirname,"relatorios/testes-suporte.md"),md);
 console.log(pass+"/200 pass, "+(200-pass)+" fail; botão fallback:",botaoOk?"OK":"FALHOU",
  "; formulário humano:",humanoPass+"/"+humanoTestes.length,
- "; validação e-mail:",validacaoPass+"/"+validacaoTestes.length);
+ "; sem validação e-mail:",validacaoPass+"/"+validacaoTestes.length);
 falhas.forEach(f=>console.log("FAIL #"+f.n,f.tipo,JSON.stringify(f.pergunta),"=>",f.resposta.slice(0,120),"| esperado:",f.esperado));
 humanoTestes.filter(t=>!t.ok).forEach(t=>console.log("FAIL humano:",t.nome));
-validacaoTestes.filter(t=>!t.ok).forEach(t=>console.log("FAIL validação:",t.nome));
+validacaoTestes.filter(t=>!t.ok).forEach(t=>console.log("FAIL sem-validação:",t.nome));
 process.exit(falhas.length||!botaoOk||humanoPass!==humanoTestes.length||validacaoPass!==validacaoTestes.length?1:0);
 })();

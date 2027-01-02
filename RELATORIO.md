@@ -194,3 +194,25 @@ inalterados.
   **200/200 + formulário 32/32 + validação de e-mail 20/20**
   (`node testes-suporte.js`); estruturais 0 erros. Sem teste de DOM
   automatizado neste ambiente — conferir visual ao publicar/ativar.
+
+## Remoção da verificação de e-mail (02/01/2027)
+
+- A pedido do dono ("Tira validação de e-mail do site de vendas"), a
+  verificação por código foi **removida do site**: sem botão "Enviar
+  código", sem campo de código, sem selo de e-mail verificado, sem
+  `VALIDACAO_EMAIL_ENDPOINT` no `config.js` e sem pasta
+  `servidor-validacao/` no pacote (código do Worker arquivado fora do
+  site, em `arquivo-validacao-email-removida/`, para eventual retorno).
+  A seção anterior fica como histórico.
+- Formulário de atendente: **"Enviar no direct" libera direto com os
+  4 campos completos e válidos** (nome, telefone com DDD, e-mail em
+  formato válido e dúvida). Nada é enviado a servidor; a mensagem é
+  preparada para copiar/colar no direct do Instagram.
+- Botão **"Falar no Instagram" só aparece quando a IA não souber**
+  (resposta fallback), não em respostas conhecidas que apenas citam o
+  @ da loja. O link "Abrir Instagram para colar" do fluxo do
+  formulário permanece, pois faz parte do envio ao direct.
+- Privacidade atualizada: nome, telefone, e-mail e dúvida ficam só no
+  navegador.
+- Testes: suporte **200/200**, formulário **32/32**, sem-validação
+  **11/11** (`node testes-suporte.js`); estruturais em `testes.py`.

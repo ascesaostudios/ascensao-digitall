@@ -104,11 +104,3 @@ body{font-size:17px}h1,h2,h3{letter-spacing:-.01em}
 .ad-human-form button[type="submit"]:disabled{opacity:.45;cursor:not-allowed}
 .ad-human-msg{display:block;width:100%;margin:10px 0;padding:10px 12px;border:1.5px solid #b9c6d4;border-radius:10px;font-family:inherit;font-size:.95rem;box-sizing:border-box}
 button.ad-chat-insta{border:0;cursor:pointer;font-family:inherit;font-size:1rem}
-.ad-email-verif{display:grid;gap:6px;border:1.5px dashed #b9c6d4;border-radius:12px;padding:10px 12px}
-.ad-email-verif .ad-verif-btn{border:0;cursor:pointer;justify-self:start;font-family:inherit;font-size:.95rem;margin-top:0}
-.ad-email-verif .ad-verif-btn:disabled{opacity:.45;cursor:not-allowed}
-.ad-verif-status{margin:0;color:var(--muted);font-size:.88rem;line-height:1.45}
-.ad-verif-status:empty{display:none}
-.ad-verif-pendente{color:#8a5a00}
-.ad-verif-ok{margin:0;color:#137333;font-weight:800}
-.ad-verif-ok[hidden]{display:none}

@@ -177,70 +177,21 @@ function validarFormulario(d){
  if(duvida.length<5)erros.duvida="Descreva sua dúvida (mínimo 5 caracteres).";
  return {ok:Object.keys(erros).length===0,erros:erros};
 }
-function montarMensagem(d,emailVerificado){
+function montarMensagem(d){
  d=d||{};
  return "Olá, Ascensão Digitall! Quero falar com um atendente.\n\n"
   +"Nome: "+String(d.nome||"").trim()+"\n"
   +"Telefone: "+String(d.telefone||"").trim()+"\n"
-  +"E-mail: "+String(d.email||"").trim()+(emailVerificado?" (e-mail verificado)":"")+"\n"
+  +"E-mail: "+String(d.email||"").trim()+"\n"
   +"Dúvida: "+String(d.duvida||"").trim();
 }
-// ---- Verificação de e-mail por código (gratuita via Resend) ----
-// O site é estático (GitHub Pages): quem envia/confere o código é o
-// Worker Cloudflare em servidor-validacao/ (chave da Resend só como
-// secret lá). Sem AD_CONFIG.VALIDACAO_EMAIL_ENDPOINT configurado, o
-// e-mail nunca é dado como verificado e o botão do direct não libera.
-function normalizarEmail(email){return String(email||"").trim().toLowerCase();}
-function emailValido(email){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(normalizarEmail(email));}
-function codigoValido(codigo){return /^\d{6}$/.test(String(codigo||"").trim());}
-// Botão "Enviar no direct": só com os 4 campos válidos E o e-mail atual
-// verificado (trocar o e-mail depois de verificar invalida a verificação).
-function podeEnviarFormulario(d,emailVerificadoPara){
- return validarFormulario(d).ok
-  &&!!emailVerificadoPara
-  &&normalizarEmail(d&&d.email)===normalizarEmail(emailVerificadoPara);
+// Botão "Enviar no direct": libera com os 4 campos completos e válidos.
+// Sem verificação de e-mail por código (removida a pedido do dono em
+// 02/01/2027): nenhum código é enviado e nada vai a servidor.
+function podeEnviarFormulario(d){
+ return validarFormulario(d).ok;
 }
-// Cliente dos endpoints do Worker; fetch injetável para testes mock.
-function criarClienteValidacao(endpoint,fetchFn){
- var base=String(endpoint||"").replace(/\/+$/,"");
- var chamar=fetchFn||(typeof fetch!=="undefined"?fetch:null);
- function post(caminho,corpo){
-  if(!base)return Promise.resolve({ok:false,erro:"validacao_nao_configurada"});
-  if(!chamar)return Promise.resolve({ok:false,erro:"sem_conexao"});
-  return chamar(base+caminho,{method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify(corpo)})
-   .then(function(r){return r.json().catch(function(){return {};}).then(function(d){
-     d=d||{};d.status=r.status;if(!r.ok)d.ok=false;return d;});})
-   .catch(function(){return {ok:false,erro:"sem_conexao"};});
- }
- return {
-  configurado:!!base,
-  enviarCodigo:function(email){
-   if(!emailValido(email))return Promise.resolve({ok:false,erro:"email_invalido"});
-   return post("/enviar-codigo",{email:normalizarEmail(email)});
-  },
-  verificarCodigo:function(email,codigo){
-   if(!emailValido(email))return Promise.resolve({ok:false,erro:"email_invalido"});
-   if(!codigoValido(codigo))return Promise.resolve({ok:false,erro:"codigo_invalido"});
-   return post("/verificar-codigo",{email:normalizarEmail(email),codigo:String(codigo).trim()});
-  }
- };
-}
-function mensagemErroEnvioCodigo(r){
- r=r||{};
- if(r.erro==="limite_envios"||r.erro==="limite_resend"||r.status===429)
-  return "Muitos códigos pedidos. Aguarde alguns minutos e tente de novo.";
- if(r.erro==="validacao_nao_configurada"||r.status===503)
-  return "Verificação de e-mail ainda não ativada (pendente de configuração do servidor).";
- if(r.erro==="destinatario_restrito_remetente_teste")
-  return "O envio ainda está em modo de teste e só aceita o e-mail do dono da loja. Fale com a loja pelo Instagram.";
- if(r.erro==="remetente_nao_verificado"||r.erro==="chave_resend_invalida")
-  return "O servidor de e-mail está com a configuração pendente. Fale com a loja pelo Instagram.";
- if(r.erro==="provedor_indisponivel")
-  return "O serviço de e-mail está indisponível agora. Tente de novo em alguns minutos.";
- return "Não consegui enviar o código agora. Confira o e-mail e tente de novo.";
-}
-var HUMANO="Claro! Preencha o formulário aqui no chat (nome, telefone, e-mail e dúvida) e verifique seu e-mail com o código que enviamos para ele. Ao enviar, preparo a mensagem para você copiar e colar no direct do "+INSTA+" — nada é enviado automaticamente.";
+var HUMANO="Claro! Preencha o formulário aqui no chat (nome, telefone, e-mail e dúvida). Com os 4 campos completos, o botão “Enviar no direct” libera: preparo a mensagem para você copiar e colar no direct do "+INSTA+" — nada é enviado automaticamente.";
 function responder(pergunta,prods){
  var q=norm(pergunta);
  if(querHumano(pergunta))return HUMANO;
@@ -264,7 +215,7 @@ function responder(pergunta,prods){
  if(p)return p.nome+" — R$ "+p.preco+" (pagamento único). "+p.descricao+" Comprar: "+p.checkout;
  return FALLBACK;
 }
-if(typeof module!=="undefined"&&module.exports){module.exports={responder:responder,BASE:BASE,FALLBACK:FALLBACK,INSTAGRAM_URL:INSTAGRAM_URL,querHumano:querHumano,validarFormulario:validarFormulario,montarMensagem:montarMensagem,HUMANO:HUMANO,normalizarEmail:normalizarEmail,emailValido:emailValido,codigoValido:codigoValido,podeEnviarFormulario:podeEnviarFormulario,criarClienteValidacao:criarClienteValidacao,mensagemErroEnvioCodigo:mensagemErroEnvioCodigo};return;}
+if(typeof module!=="undefined"&&module.exports){module.exports={responder:responder,BASE:BASE,FALLBACK:FALLBACK,INSTAGRAM_URL:INSTAGRAM_URL,querHumano:querHumano,validarFormulario:validarFormulario,montarMensagem:montarMensagem,HUMANO:HUMANO,podeEnviarFormulario:podeEnviarFormulario};return;}
 // ---- Widget ----
 var script=document.currentScript,base=script?script.src.replace(/assets\/js\/assistente\.js.*$/,""):"";
 var prods=[];
@@ -283,8 +234,9 @@ document.body.appendChild(btn);document.body.appendChild(box);
 var msgs=box.querySelector(".ad-chat-msgs"),form=box.querySelector("form"),input=box.querySelector("input");
 function add(txt,cls){
  var d=document.createElement("div");d.className="ad-msg "+cls;d.textContent=txt;
- // Fallback e respostas que mandam falar com a loja ganham botão clicável.
- if(cls==="bot"&&txt.indexOf("@ascensao.digitall")>-1){
+ // Botão do Instagram SÓ quando a IA não souber (fallback), não em
+ // respostas conhecidas que apenas citam o @ da loja.
+ if(cls==="bot"&&txt===FALLBACK){
   var a=document.createElement("a");
   a.href=INSTAGRAM_URL;a.target="_blank";a.rel="noopener noreferrer";
   a.className="ad-chat-insta";a.textContent="Falar no Instagram";
@@ -296,56 +248,24 @@ function abrirFormularioHumano(){
  var existente=msgs.querySelector(".ad-human-form");
  if(existente){existente.querySelector("input").focus();msgs.scrollTop=msgs.scrollHeight;return;}
  add(HUMANO,"bot");
- var cliente=criarClienteValidacao((window.AD_CONFIG||{}).VALIDACAO_EMAIL_ENDPOINT);
  var f=document.createElement("form");f.className="ad-msg bot ad-human-form";f.noValidate=true;
  f.innerHTML='<b>Falar com atendente</b>'
   +'<label>Nome *<input name="nome" required autocomplete="name" placeholder="Seu nome"></label><small data-erro="nome"></small>'
   +'<label>Telefone (com DDD) *<input name="telefone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="11 99999-9999"></label><small data-erro="telefone"></small>'
   +'<label>E-mail *<input name="email" required type="email" autocomplete="email" placeholder="voce@email.com"></label><small data-erro="email"></small>'
-  +'<div class="ad-email-verif">'
-  +'<button type="button" class="ad-chat-insta ad-verif-btn" data-acao="enviar-codigo" disabled>Enviar código para meu e-mail</button>'
-  +'<p class="ad-verif-status" role="status"></p>'
-  +'<label>Código de verificação (6 dígitos) *<input name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" disabled></label>'
-  +'<button type="button" class="ad-chat-insta ad-verif-btn" data-acao="verificar-codigo" disabled>Verificar código</button>'
-  +'<p class="ad-verif-ok" hidden>✓ E-mail verificado</p>'
-  +'</div>'
   +'<label>Sua dúvida *<textarea name="duvida" required rows="3" placeholder="Conte sua dúvida (se for compra, o nome do ebook)"></textarea></label><small data-erro="duvida"></small>'
-  +'<p class="ad-human-note">Nome, telefone e dúvida não são enviados a nenhum servidor: ao enviar, a mensagem é preparada aqui para você copiar e colar no direct do Instagram. Seu e-mail é usado só para enviar o código de verificação. Nunca informe senha, código de verificação a terceiros ou dados do cartão.</p>'
+  +'<p class="ad-human-note">Nome, telefone, e-mail e dúvida não são enviados a nenhum servidor: ao enviar, a mensagem é preparada aqui para você copiar e colar no direct do Instagram. Nunca informe senha ou dados do cartão.</p>'
   +'<button type="submit" class="ad-chat-insta" disabled>Enviar no direct</button>';
  msgs.appendChild(f);msgs.scrollTop=msgs.scrollHeight;
  var enviarBtn=f.querySelector('button[type="submit"]');
- var btnCodigo=f.querySelector('[data-acao="enviar-codigo"]');
- var btnVerificar=f.querySelector('[data-acao="verificar-codigo"]');
- var campoCodigo=f.querySelector('[name="codigo"]');
- var statusVerif=f.querySelector(".ad-verif-status");
- var seloVerificado=f.querySelector(".ad-verif-ok");
- var emailVerificadoPara="",codigoEnviadoPara="",esperaReenvio=0,timerReenvio=null;
  function dados(){return {nome:f.nome.value,telefone:f.telefone.value,email:f.email.value,duvida:f.duvida.value};}
  function atualizarBotao(){
-  var ok=podeEnviarFormulario(dados(),emailVerificadoPara);
+  var ok=podeEnviarFormulario(dados());
   enviarBtn.disabled=!ok;
   enviarBtn.setAttribute("aria-disabled",String(!ok));
-  var podePedirCodigo=cliente.configurado&&emailValido(f.email.value)
-   &&normalizarEmail(f.email.value)!==emailVerificadoPara&&esperaReenvio<=0;
-  btnCodigo.disabled=!podePedirCodigo;
-  campoCodigo.disabled=!(cliente.configurado&&codigoEnviadoPara
-   &&normalizarEmail(f.email.value)===codigoEnviadoPara&&!emailVerificadoPara);
-  btnVerificar.disabled=campoCodigo.disabled||!codigoValido(campoCodigo.value);
- }
- if(!cliente.configurado){
-  statusVerif.textContent="Verificação de e-mail ainda não ativada (pendente de configuração do servidor). Sem e-mail verificado, o botão “Enviar no direct” não libera — fale com a loja pelo Instagram.";
-  statusVerif.className="ad-verif-status ad-verif-pendente";
  }
  ["nome","telefone","email","duvida"].forEach(function(campo){
   f[campo].addEventListener("input",function(){
-   if(campo==="email"&&normalizarEmail(f.email.value)!==emailVerificadoPara){
-    // Trocou o e-mail: verificação anterior não vale para o novo.
-    if(emailVerificadoPara){emailVerificadoPara="";seloVerificado.hidden=true;}
-    if(codigoEnviadoPara&&normalizarEmail(f.email.value)!==codigoEnviadoPara){
-     codigoEnviadoPara="";campoCodigo.value="";
-     if(cliente.configurado)statusVerif.textContent="";
-    }
-   }
    atualizarBotao();
   });
   f[campo].addEventListener("blur",function(){
@@ -355,56 +275,6 @@ function abrirFormularioHumano(){
    f[campo].setAttribute("aria-invalid",v.erros[campo]?"true":"false");
   });
  });
- campoCodigo.addEventListener("input",function(){
-  campoCodigo.value=campoCodigo.value.replace(/\D/g,"").slice(0,6);
-  atualizarBotao();
- });
- btnCodigo.onclick=function(){
-  var email=normalizarEmail(f.email.value);
-  btnCodigo.disabled=true;statusVerif.className="ad-verif-status";
-  statusVerif.textContent="Enviando código para "+email+"…";
-  cliente.enviarCodigo(email).then(function(r){
-   if(r.ok){
-    codigoEnviadoPara=email;campoCodigo.value="";
-    statusVerif.textContent="Código enviado para "+email+". Ele vale por 10 minutos — confira a caixa de entrada e o spam.";
-    esperaReenvio=60;
-    timerReenvio=setInterval(function(){
-     esperaReenvio--;
-     if(esperaReenvio<=0){clearInterval(timerReenvio);atualizarBotao();}
-     else btnCodigo.textContent="Reenviar código ("+esperaReenvio+"s)";
-    },1000);
-    btnCodigo.textContent="Reenviar código (60s)";
-    campoCodigo.disabled=false;campoCodigo.focus();
-   }else{
-    statusVerif.textContent=mensagemErroEnvioCodigo(r);
-    if(r.erro==="validacao_nao_configurada"||r.status===503)
-     statusVerif.className="ad-verif-status ad-verif-pendente";
-   }
-   atualizarBotao();msgs.scrollTop=msgs.scrollHeight;
-  });
- };
- btnVerificar.onclick=function(){
-  var email=normalizarEmail(f.email.value);
-  btnVerificar.disabled=true;statusVerif.textContent="Verificando código…";
-  cliente.verificarCodigo(email,campoCodigo.value).then(function(r){
-   if(r.ok){
-    emailVerificadoPara=email;campoCodigo.value="";
-    seloVerificado.hidden=false;
-    statusVerif.textContent="";
-    btnCodigo.textContent="Enviar código para meu e-mail";
-    if(timerReenvio)clearInterval(timerReenvio);esperaReenvio=0;
-   }else if(r.erro==="codigo_expirado"){
-    statusVerif.textContent="Código expirado. Peça um novo código.";
-    codigoEnviadoPara="";
-   }else if(r.erro==="muitas_tentativas"||r.status===429){
-    statusVerif.textContent="Muitas tentativas. Peça um novo código daqui a alguns minutos.";
-    codigoEnviadoPara="";
-   }else{
-    statusVerif.textContent="Código incorreto. Confira os 6 dígitos do e-mail e tente de novo.";
-   }
-   atualizarBotao();msgs.scrollTop=msgs.scrollHeight;
-  });
- };
  atualizarBotao();
  f.querySelector("input").focus();
  f.onsubmit=function(e){
@@ -417,11 +287,7 @@ function abrirFormularioHumano(){
    if(v.erros[campo]&&!primeiro)primeiro=campoEl;
   });
   if(!v.ok){primeiro.focus();return;}
-  if(!podeEnviarFormulario(d,emailVerificadoPara)){
-   statusVerif.textContent="Verifique seu e-mail com o código antes de enviar.";
-   campoCodigo.focus();return;
-  }
-  var texto=montarMensagem(d,true);
+  var texto=montarMensagem(d);
   window.open(INSTAGRAM_URL,"_blank","noopener,noreferrer");
   var msgEl=add("Mensagem preparada! Copie o texto abaixo e cole no direct do @ascensao.digitall. Atenção: nada foi enviado ainda — só chega à loja quando você enviar pelo Instagram.","bot");
   var area=document.createElement("textarea");area.className="ad-human-msg";area.readOnly=true;area.rows=7;area.value=texto;
