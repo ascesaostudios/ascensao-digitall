@@ -14,10 +14,13 @@ jobs:
           mkdir -p /tmp/novo
           unzip -q ascensao-digitall-*.zip -d /tmp/novo
           rm -rf /tmp/novo/__MACOSX
-          if [ -f /tmp/novo/index.html ]; then SRC=/tmp/novo; else SRC=$(dirname "$(find /tmp/novo -name index.html | head -1)"); fi
+          SRC=""
+          for d in 1 2 3; do f=$(find /tmp/novo -mindepth $d -maxdepth $d -name index.html | head -1); if [ -n "$f" ] && [ -d "$(dirname "$f")/assets" ]; then SRC=$(dirname "$f"); break; fi; done
           echo "Origem: $SRC"
-          find "$SRC" -maxdepth 2 | sort
+          test -n "$SRC"
           test -f "$SRC/index.html"
+          test -d "$SRC/assets"
+          find "$SRC" -maxdepth 2 | sort
           grep -Rqi kiwify "$SRC"
           echo "Ocorrencias Kiwify:"
           grep -Roi kiwify "$SRC" | wc -l
