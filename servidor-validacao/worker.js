@@ -55,29 +55,33 @@ function iguais(a, b) {
   return dif === 0;
 }
 
+export function montarEmailVerificacao(codigo){
+ const logo="https://ascesaostudios.github.io/ascensao-digitall/assets/img/logo-digitall.jpg";
+ const text="ASCENSÃO DIGITALL\n\nSeu código de verificação\n\nRecebemos uma solicitação para verificar seu e-mail no suporte da Ascensão Digitall.\n\nSeu código é: "+codigo+"\n\nEle vale por 10 minutos e só pode ser usado uma vez. Digite o código no formulário de suporte do site.\n\nSe você não solicitou este código, ignore esta mensagem. Nossa equipe nunca solicitará este código. Nunca compartilhe com ninguém.\n\nAscensão Digitall";
+ const html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Seu código de verificação — Ascensão Digitall</title></head>
+<body style="margin:0;padding:0;background:#F7F8FA;font-family:Arial,Helvetica,sans-serif;color:#14243A">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">Seu código de verificação da Ascensão Digitall vale por 10 minutos.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F7F8FA"><tr><td align="center" style="padding:28px 14px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#FFFFFF;border:1px solid #E3E7EE;border-radius:18px;overflow:hidden">
+<tr><td align="center" style="background:#14243A;padding:30px 24px 26px"><img src="${logo}" width="72" height="72" alt="Ascensão Digitall" style="display:block;width:72px;height:72px;object-fit:contain;border:0"><div style="margin-top:12px;color:#FFFFFF;font-size:22px;font-weight:700;letter-spacing:2px">ASCENSÃO <span style="color:#C8A45D">DIGITALL</span></div><div style="margin-top:6px;color:#D8DEE8;font-size:13px">Ebooks práticos para aprender e aplicar</div></td></tr>
+<tr><td style="height:4px;background:#C8A45D;font-size:0;line-height:0">&nbsp;</td></tr>
+<tr><td style="padding:36px 40px 30px"><h1 style="margin:0 0 14px;font-size:28px;line-height:1.25;color:#14243A;text-align:center">Seu código de verificação</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.65;color:#405168;text-align:center">Recebemos uma solicitação para verificar seu e-mail no suporte da Ascensão Digitall. Use o código abaixo para continuar:</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="background:#F7F8FA;border:1px solid #E3E7EE;border-top:3px solid #C8A45D;border-radius:14px;padding:24px 12px"><div style="font-size:38px;line-height:1.2;font-weight:700;letter-spacing:10px;color:#14243A">${codigo}</div></td></tr></table>
+<p style="margin:20px 0 0;font-size:15px;line-height:1.6;color:#405168;text-align:center">Este código vale por <strong style="color:#14243A">10 minutos</strong> e só pode ser usado <strong style="color:#14243A">uma vez</strong>.</p></td></tr>
+<tr><td style="padding:0 40px 34px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FFF9EC;border:1px solid #EAD9AE;border-radius:12px"><tr><td style="padding:16px 18px;font-size:14px;line-height:1.6;color:#5B4A20"><strong>Segurança:</strong> se você não solicitou este código, ignore esta mensagem. Nossa equipe nunca solicitará este código. Nunca compartilhe com ninguém.</td></tr></table></td></tr>
+<tr><td align="center" style="background:#203B59;padding:22px 24px;color:#D8DEE8;font-size:13px;line-height:1.6"><strong style="color:#FFFFFF">Ascensão Digitall</strong><br>Mensagem automática de verificação. Não responda a este e-mail.</td></tr>
+</table></td></tr></table></body></html>`;
+ return {subject:"Seu código de verificação — Ascensão Digitall",text,html};
+}
 // Envio real pela Resend. A chave vem do secret do Worker (env).
 export async function enviarEmailResend(env, email, codigo, fetchFn) {
   const chamar = fetchFn || fetch;
+  const mensagem = montarEmailVerificacao(codigo);
   const resp = await chamar("https://api.resend.com/emails", {
     method: "POST",
-    headers: {
-      Authorization: "Bearer " + env.RESEND_API_KEY,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: env.EMAIL_FROM,
-      to: [email],
-      subject: "Seu código de verificação — Ascensão Digitall",
-      text:
-        "Seu código de verificação da Ascensão Digitall é: " + codigo + "\n\n" +
-        "Ele vale por 10 minutos. Digite o código no formulário de suporte do site.\n" +
-        "Se você não pediu este código, ignore este e-mail. Nunca compartilhe o código com ninguém.",
-      html:
-        "<p>Seu código de verificação da <b>Ascensão Digitall</b> é:</p>" +
-        '<p style="font-size:28px;font-weight:bold;letter-spacing:4px">' + codigo + "</p>" +
-        "<p>Ele vale por 10 minutos. Digite o código no formulário de suporte do site.</p>" +
-        "<p>Se você não pediu este código, ignore este e-mail. Nunca compartilhe o código com ninguém.</p>",
-    }),
+    headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: env.EMAIL_FROM, to: [email], subject: mensagem.subject, text: mensagem.text, html: mensagem.html }),
   });
   if (!resp.ok) throw new Error("resend_" + resp.status);
   return resp;
