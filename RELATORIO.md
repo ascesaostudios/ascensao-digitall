@@ -108,3 +108,27 @@ inalterados.
   reembolso, celular, troca de e-mail, sem garantia, fora da base →
   fallback, humano → Instagram); estruturais 39 páginas, 0 erros;
   sitemap com `/suporte/` (38 URLs).
+
+## Suporte IA — base 100 + homologação 200 cenários (01/01/2027)
+
+- Base inicial de **100 perguntas/respostas reais** em
+  `assets/js/assistente.js`: compra 12, pagamento 12, entrega 10,
+  acesso 12, reembolso 10, leitura 10, conta 10, segurança 10,
+  produtos 14. Respostas só com políticas já publicadas no site
+  (Kiwify, reembolso 7 dias, PDF, uso pessoal, sem garantia de
+  resultado, contato @ascensao.digitall em dias úteis); o que não
+  está confirmado (cupom, combo, WhatsApp, nota, lançamento) é
+  declarado como não confirmado, sem inventar política.
+- **Fallback com botão clicável “Falar no Instagram”** abrindo
+  https://www.instagram.com/ascensao.digitall/ em nova aba
+  (`rel="noopener noreferrer"`), exibido no fallback e em toda
+  resposta que direciona ao Instagram — não só o texto @.
+- Homologação automatizada em `testes-suporte.js`
+  (`node testes-suporte.js`): **200 cenários — 200 pass, 0 fail**
+  (100 perguntas exatas da base, 50 paráfrases de clientes,
+  29 produtos preço+checkout, 21 bordas/fallback/segurança).
+  Evidências: `relatorios/testes-suporte.md` e
+  `relatorios/testes-suporte.json`. Primeira rodada: 175/200;
+  falhas de sinônimo/prioridade corrigidas e reexecutadas até
+  200/200. Testes estruturais do site: 0 erros.
+- Não publicado nesta etapa (aguardando o agente pai/Maycon).
