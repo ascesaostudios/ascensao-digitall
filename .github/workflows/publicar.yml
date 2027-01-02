@@ -14,19 +14,19 @@ jobs:
           mkdir -p /tmp/novo
           unzip -q ascensao-digitall-2.0-completo.zip -d /tmp/novo
           rm -rf /tmp/novo/__MACOSX
-          if [ -f /tmp/novo/index.html ]; then SRC=/tmp/novo; else SRC=$(dirname "$(find /tmp/novo -maxdepth 2 -name index.html | head -n 1)"); fi
+          if [ -f /tmp/novo/index.html ]; then SRC=/tmp/novo; else SRC=$(dirname "$(find /tmp/novo -name index.html | head -1)"); fi
           echo "Origem: $SRC"
           find "$SRC" -maxdepth 2 | sort
           test -f "$SRC/index.html"
           grep -Rqi kiwify "$SRC"
           echo "Ocorrencias Kiwify:"
           grep -Roi kiwify "$SRC" | wc -l
-          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name 'ascensao-digitall-2.0-completo.zip' -exec rm -rf {} +
-          cp -a "$SRC"/. .
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name servidor-validacao -exec rm -rf {} +
+          cp -r "$SRC"/. .
+          SV=$(find /tmp/novo -type d -name servidor-validacao | head -1)
+          if [ -n "$SV" ]; then rm -rf servidor-validacao; cp -r "$SV" servidor-validacao; rm -rf servidor-validacao/node_modules servidor-validacao/.env; echo "servidor-validacao incluido:"; find servidor-validacao -maxdepth 2 | sort; fi
           rm -rf __MACOSX ascensao-digitall-2.0-completo.zip
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git status --short
-          git commit -m "Publica Ascensao Digitall 2.0 no mesmo link"
-          git push
+          if git diff --cached --quiet; then echo "Sem mudancas"; else git commit -m "Publica site 2.0 a partir do ZIP (mesmo link)"; git push; fi
