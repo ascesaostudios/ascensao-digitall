@@ -5,6 +5,6 @@
 // ASSISTENTE_ENDPOINT: URL de servidor próprio (guarda a chave da IA).
 // Vazio = assistente local. NUNCA coloque chave de API aqui.
 window.AD_CONFIG = {
-  GA4_MEASUREMENT_ID: "",
+  GA4_MEASUREMENT_ID: "G-S9P01MKLB2",
   ASSISTENTE_ENDPOINT: ""
 };
