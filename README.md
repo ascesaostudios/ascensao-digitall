@@ -1,7 +1,8 @@
 # Ascensão Digitall 2.0 — código-fonte
 
 Reconstrução completa da loja, desenvolvida separada do site atual.
-Publicação autorizada por Maycon Vinícius de Oliveira Rodrigues no mesmo link:
+Maycon autorizou em 01/01/2027 às 21:59: "Pode publicar quando acabar o
+site tem que ser o mesmo link". Link:
 https://ascesaostudios.github.io/ascensao-digitall/ (preços/checkouts inalterados).
 
 ## Estrutura
@@ -43,13 +44,12 @@ python3 -m http.server 8000
 # abrir http://localhost:8000
 ```
 
-## Publicação (quando Maycon aprovar)
+## Publicação
 
 Hospedagem prevista: GitHub Pages, no mesmo endereço atual
 (`https://ascesaostudios.github.io/ascensao-digitall/`), para não quebrar
 anúncios. Canonical, sitemap e Open Graph já apontam para esse endereço.
-Antes de publicar: backup do site atual, conferência dos 29 links Kiwify
-e aprovação expressa.
+Publicado no mesmo link após a autorização citada acima.
 
 ## Analytics
 

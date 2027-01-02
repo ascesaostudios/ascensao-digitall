@@ -35,27 +35,37 @@
   "capa": "assets/img/capas/renda-extra-na-pratica.webp",
   "checkout": "https://pay.kiwify.com.br/h3ZhOzm",
   "formato": "PDF digital",
-  "paginas": 51,
+  "paginas": 54,
   "sumario": [
-   "O mapa da renda extra",
-   "Revenda por encomenda",
-   "Freelancer iniciante",
-   "Dinheiro, preço e lucro",
-   "Divulgação gratuita",
-   "Plano de 30 dias"
+   "Introdução — Renda extra sem largar o emprego",
+   "1. O mapa da renda extra: o que funciona e o que é golpe",
+   "2. Revenda por encomenda: vender primeiro, comprar depois",
+   "3. Freelancer iniciante: vender o que você já sabe fazer",
+   "4. Dinheiro, preço, lucro, MEI e impostos sem bagunça",
+   "5. Divulgação gratuita: WhatsApp, Instagram e boca a boca",
+   "6. Plano de 30 dias, dia a dia, até a primeira venda"
   ],
-  "extras": [],
+  "extras": [
+   "Planilha de controle financeiro",
+   "Calculadora de preço e lucro",
+   "Catálogo editável",
+   "Orçamento para serviços",
+   "Biblioteca de mensagens",
+   "Checklist da primeira venda",
+   "Calendário de divulgação de 30 dias"
+  ],
   "subtitulo": "Como complementar sua renda com revenda por encomenda e outros caminhos práticos",
-  "fonteConteudo": "PDF local conferido em 01/01/2027: Renda-Extra-na-Pratica.pdf",
-  "descricao": "Renda Extra na Prática (51 páginas em PDF) — como complementar sua renda com revenda por encomenda e outros caminhos práticos. O conteúdo passa por o mapa da renda extra, revenda por encomenda, freelancer iniciante, dinheiro, preço e lucro e segue até plano de 30 dias, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "fonteConteudo": "PDF publicado local conferido: Renda-Extra-na-Pratica-7bdc7b79.pdf, 54 páginas, sumário p.4",
+  "descricao": "Renda Extra na Prática, ebook em PDF com 54 páginas. Como complementar sua renda com revenda por encomenda e outros caminhos práticos. Capítulos do sumário: Introdução — Renda extra sem largar o emprego; 1. O mapa da renda extra: o que funciona e o que é golpe; 2. Revenda por encomenda: vender primeiro, comprar depois; 3. Freelancer iniciante: vender o que você já sabe fazer; 4. Dinheiro, preço, lucro, MEI e impostos sem bagunça; 5. Divulgação gratuita: WhatsApp, Instagram e boca a boca; 6. Plano de 30 dias, dia a dia, até a primeira venda.",
   "beneficios": [
-   "Dominar o mapa da renda extra com passo a passo aplicável",
-   "Dominar revenda por encomenda com passo a passo aplicável",
-   "Dominar freelancer iniciante com passo a passo aplicável",
-   "Dominar dinheiro, preço e lucro com passo a passo aplicável",
-   "Dominar divulgação gratuita com passo a passo aplicável"
+   "Capítulo do sumário: Introdução — Renda extra sem largar o emprego",
+   "Capítulo do sumário: 1. O mapa da renda extra: o que funciona e o que é golpe",
+   "Capítulo do sumário: 2. Revenda por encomenda: vender primeiro, comprar depois",
+   "Capítulo do sumário: 3. Freelancer iniciante: vender o que você já sabe fazer",
+   "Capítulo do sumário: 4. Dinheiro, preço, lucro, MEI e impostos sem bagunça",
+   "Capítulo do sumário: 5. Divulgação gratuita: WhatsApp, Instagram e boca a boca"
   ],
-  "publico": "Para quem quer gerar ou organizar renda e vender no digital, começando do zero ou profissionalizando o que já faz."
+  "publico": "Trabalhadores, estudantes e pequenos empreendedores que querem revender por encomenda, prestar serviços simples ou organizar uma renda extra existente (apresentação do PDF)."
  },
  {
   "cat": "dinheiro",
@@ -85,13 +95,14 @@
   "extras": [],
   "subtitulo": "Estratégia, conteúdo e vendas sem promessa milagrosa",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Marketing-Digital-na-Pratica.pdf",
-  "descricao": "Marketing Digital na Prática (46 páginas em PDF) — estratégia, conteúdo e vendas sem promessa milagrosa. O conteúdo passa por fundamentos e posicionamento, público e persona prática, oferta e proposta de valor, conteúdo que atrai e educa e segue até automação, ética e lgpd, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Marketing Digital na Prática, ebook em PDF com 46 páginas. Estratégia, conteúdo e vendas sem promessa milagrosa. Capítulos do sumário: Fundamentos e posicionamento; Público e persona prática; Oferta e proposta de valor; Conteúdo que atrai e educa; Instagram e redes sociais; Copywriting sem exagero; Funil simples de vendas; Tráfego orgânico e pago; Métricas que importam; Automação, ética e LGPD.",
   "beneficios": [
-   "Dominar fundamentos e posicionamento com passo a passo aplicável",
-   "Dominar público e persona prática com passo a passo aplicável",
-   "Dominar oferta e proposta de valor com passo a passo aplicável",
-   "Dominar conteúdo que atrai e educa com passo a passo aplicável",
-   "Dominar instagram e redes sociais com passo a passo aplicável"
+   "Capítulo do sumário: Fundamentos e posicionamento",
+   "Capítulo do sumário: Público e persona prática",
+   "Capítulo do sumário: Oferta e proposta de valor",
+   "Capítulo do sumário: Conteúdo que atrai e educa",
+   "Capítulo do sumário: Instagram e redes sociais",
+   "Capítulo do sumário: Copywriting sem exagero"
   ],
   "publico": "Para quem quer gerar ou organizar renda e vender no digital, começando do zero ou profissionalizando o que já faz."
  },
@@ -125,13 +136,14 @@
   ],
   "subtitulo": "Oferta, atendimento e fechamento no digital",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Vendas-Online-na-Pratica.pdf",
-  "descricao": "Vendas Online na Prática (46 páginas em PDF) — oferta, atendimento e fechamento no digital. O conteúdo passa por oferta clara, página e catálogo, whatsapp comercial, prova e confiança e segue até métricas, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Vendas Online na Prática, ebook em PDF com 46 páginas. Oferta, atendimento e fechamento no digital. Capítulos do sumário: Oferta clara; Página e catálogo; WhatsApp comercial; Prova e confiança; Objeções; Preço e margem; Pagamento e entrega; Pós-venda; Recompra; Métricas.",
   "beneficios": [
-   "Dominar oferta clara com passo a passo aplicável",
-   "Dominar página e catálogo com passo a passo aplicável",
-   "Dominar whatsapp comercial com passo a passo aplicável",
-   "Dominar prova e confiança com passo a passo aplicável",
-   "Dominar objeções com passo a passo aplicável"
+   "Capítulo do sumário: Oferta clara",
+   "Capítulo do sumário: Página e catálogo",
+   "Capítulo do sumário: WhatsApp comercial",
+   "Capítulo do sumário: Prova e confiança",
+   "Capítulo do sumário: Objeções",
+   "Capítulo do sumário: Preço e margem"
   ],
   "publico": "Para quem quer gerar ou organizar renda e vender no digital, começando do zero ou profissionalizando o que já faz."
  },
@@ -165,13 +177,14 @@
   ],
   "subtitulo": null,
   "fonteConteudo": "PDF local conferido em 01/01/2027: Templates-e-Planilhas-na-Pratica.pdf",
-  "descricao": "Templates e Planilhas na Prática (46 páginas em PDF). O conteúdo passa por estrutura da planilha, fórmulas essenciais, formatação, dashboards e segue até entrega e suporte, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Templates e Planilhas na Prática, ebook em PDF com 46 páginas. Capítulos do sumário: Estrutura da planilha; Fórmulas essenciais; Formatação; Dashboards; Controle financeiro; Vendas; Estoque; Calendários; Templates vendáveis; Entrega e suporte.",
   "beneficios": [
-   "Dominar estrutura da planilha com passo a passo aplicável",
-   "Dominar fórmulas essenciais com passo a passo aplicável",
-   "Dominar formatação com passo a passo aplicável",
-   "Dominar dashboards com passo a passo aplicável",
-   "Dominar controle financeiro com passo a passo aplicável"
+   "Capítulo do sumário: Estrutura da planilha",
+   "Capítulo do sumário: Fórmulas essenciais",
+   "Capítulo do sumário: Formatação",
+   "Capítulo do sumário: Dashboards",
+   "Capítulo do sumário: Controle financeiro",
+   "Capítulo do sumário: Vendas"
   ],
   "publico": "Para quem quer gerar ou organizar renda e vender no digital, começando do zero ou profissionalizando o que já faz."
  },
@@ -215,13 +228,14 @@
   "extras": [],
   "subtitulo": "Hábitos simples pra sair do zero, sem dieta da moda",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Emagrecimento-na-Pratica.pdf",
-  "descricao": "Emagrecimento na Prática (61 páginas em PDF) — hábitos simples pra sair do zero, sem dieta da moda. O conteúdo passa por não é falta de força. é plano impossível., comece pequeno, mas comece hoje, o prato simples que sustenta, café da manhã e lanches sem armadilha e segue até perguntas que todo mundo faz, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Emagrecimento na Prática, ebook em PDF com 61 páginas. Hábitos simples pra sair do zero, sem dieta da moda. Capítulos do sumário: Não é falta de força. É plano impossível.; Comece pequeno, mas comece hoje; O prato simples que sustenta; Café da manhã e lanches sem armadilha; Almoço, jantar e marmita da vida real; Mercado: onde o resultado começa; Água e sono: os dois esquecidos; Fome emocional; Movimento sem academia; Treino em casa, do zero ao forte; Fim de semana, festa e o deslize; Meça o progresso sem refém da balança; Plano de 30 dias; Cardápio de 7 dias e receitas simples; Ferramentas pra continuar; Proteína sem complicar; Carboidrato sem medo; Doces e refrigerante: plano de redução; Comendo com a família; Platô: quando para de descer; Manutenção: o depois que ninguém conta; Perguntas que todo mundo faz.",
   "beneficios": [
-   "Dominar não é falta de força. é plano impossível. com passo a passo aplicável",
-   "Dominar comece pequeno, mas comece hoje com passo a passo aplicável",
-   "Dominar o prato simples que sustenta com passo a passo aplicável",
-   "Dominar café da manhã e lanches sem armadilha com passo a passo aplicável",
-   "Dominar almoço, jantar e marmita da vida real com passo a passo aplicável"
+   "Capítulo do sumário: Não é falta de força. É plano impossível.",
+   "Capítulo do sumário: Comece pequeno, mas comece hoje",
+   "Capítulo do sumário: O prato simples que sustenta",
+   "Capítulo do sumário: Café da manhã e lanches sem armadilha",
+   "Capítulo do sumário: Almoço, jantar e marmita da vida real",
+   "Capítulo do sumário: Mercado: onde o resultado começa"
   ],
   "publico": "Para quem busca cuidar do corpo e da imagem com rotina simples e segura, sem promessa milagrosa."
  },
@@ -255,13 +269,14 @@
   ],
   "subtitulo": "Comida saborosa, proteína e rotina sem complicação",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Receitas-Fitness-na-Pratica.pdf",
-  "descricao": "Receitas Fitness na Prática (46 páginas em PDF) — comida saborosa, proteína e rotina sem complicação. O conteúdo passa por fundamentos da alimentação fitness, proteína sem enjoar, café da manhã proteico, almoços completos e segue até ajustes e constância, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Receitas Fitness na Prática, ebook em PDF com 46 páginas. Comida saborosa, proteína e rotina sem complicação. Capítulos do sumário: Fundamentos da alimentação fitness; Proteína sem enjoar; Café da manhã proteico; Almoços completos; Jantares leves; Lanches e pré-treino; Marmitas da semana; Doces sem exagero; Lista de compras inteligente; Ajustes e constância.",
   "beneficios": [
-   "Dominar fundamentos da alimentação fitness com passo a passo aplicável",
-   "Dominar proteína sem enjoar com passo a passo aplicável",
-   "Dominar café da manhã proteico com passo a passo aplicável",
-   "Dominar almoços completos com passo a passo aplicável",
-   "Dominar jantares leves com passo a passo aplicável"
+   "Capítulo do sumário: Fundamentos da alimentação fitness",
+   "Capítulo do sumário: Proteína sem enjoar",
+   "Capítulo do sumário: Café da manhã proteico",
+   "Capítulo do sumário: Almoços completos",
+   "Capítulo do sumário: Jantares leves",
+   "Capítulo do sumário: Lanches e pré-treino"
   ],
   "publico": "Para quem busca cuidar do corpo e da imagem com rotina simples e segura, sem promessa milagrosa."
  },
@@ -295,13 +310,14 @@
   ],
   "subtitulo": "Cuidados, imagem e autoestima com segurança",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Beleza-e-Estetica-na-Pratica.pdf",
-  "descricao": "Beleza e Estética na Prática (46 páginas em PDF) — cuidados, imagem e autoestima com segurança. O conteúdo passa por diagnóstico da pele e imagem, rotina básica, maquiagem natural, cabelo saudável e segue até plano de autocuidado, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Beleza e Estética na Prática, ebook em PDF com 46 páginas. Cuidados, imagem e autoestima com segurança. Capítulos do sumário: Diagnóstico da pele e imagem; Rotina básica; Maquiagem natural; Cabelo saudável; Unhas e mãos; Perfume e presença; Estilo pessoal; Cuidados semanais; Erros que envelhecem; Plano de autocuidado.",
   "beneficios": [
-   "Dominar diagnóstico da pele e imagem com passo a passo aplicável",
-   "Dominar rotina básica com passo a passo aplicável",
-   "Dominar maquiagem natural com passo a passo aplicável",
-   "Dominar cabelo saudável com passo a passo aplicável",
-   "Dominar unhas e mãos com passo a passo aplicável"
+   "Capítulo do sumário: Diagnóstico da pele e imagem",
+   "Capítulo do sumário: Rotina básica",
+   "Capítulo do sumário: Maquiagem natural",
+   "Capítulo do sumário: Cabelo saudável",
+   "Capítulo do sumário: Unhas e mãos",
+   "Capítulo do sumário: Perfume e presença"
   ],
   "publico": "Para quem busca cuidar do corpo e da imagem com rotina simples e segura, sem promessa milagrosa."
  },
@@ -335,13 +351,14 @@
   ],
   "subtitulo": "Pele saudável com rotina simples e segura",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Skincare-na-Pratica.pdf",
-  "descricao": "Skincare na Prática (46 páginas em PDF) — pele saudável com rotina simples e segura. O conteúdo passa por tipo de pele, limpeza correta, hidratação, proteção solar e segue até constância e registro, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Skincare na Prática, ebook em PDF com 46 páginas. Pele saudável com rotina simples e segura. Capítulos do sumário: Tipo de pele; Limpeza correta; Hidratação; Proteção solar; Ativos essenciais; Acne e manchas; Rotina manhã e noite; Testes e irritação; Mitos do skincare; Constância e registro.",
   "beneficios": [
-   "Dominar tipo de pele com passo a passo aplicável",
-   "Dominar limpeza correta com passo a passo aplicável",
-   "Dominar hidratação com passo a passo aplicável",
-   "Dominar proteção solar com passo a passo aplicável",
-   "Dominar ativos essenciais com passo a passo aplicável"
+   "Capítulo do sumário: Tipo de pele",
+   "Capítulo do sumário: Limpeza correta",
+   "Capítulo do sumário: Hidratação",
+   "Capítulo do sumário: Proteção solar",
+   "Capítulo do sumário: Ativos essenciais",
+   "Capítulo do sumário: Acne e manchas"
   ],
   "publico": "Para quem busca cuidar do corpo e da imagem com rotina simples e segura, sem promessa milagrosa."
  },
@@ -375,13 +392,14 @@
   ],
   "subtitulo": "Respiração, mobilidade e calma com segurança",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Yoga-e-Meditacao-na-Pratica.pdf",
-  "descricao": "Yoga e Meditação na Prática (46 páginas em PDF) — respiração, mobilidade e calma com segurança. O conteúdo passa por respiração, postura e segurança, sequência da manhã, mobilidade e segue até limites e cuidado, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Yoga e Meditação na Prática, ebook em PDF com 46 páginas. Respiração, mobilidade e calma com segurança. Capítulos do sumário: Respiração; Postura e segurança; Sequência da manhã; Mobilidade; Força suave; Meditação guiada; Ansiedade e pausa; Sono; Rotina semanal; Limites e cuidado.",
   "beneficios": [
-   "Dominar respiração com passo a passo aplicável",
-   "Dominar postura e segurança com passo a passo aplicável",
-   "Dominar sequência da manhã com passo a passo aplicável",
-   "Dominar mobilidade com passo a passo aplicável",
-   "Dominar força suave com passo a passo aplicável"
+   "Capítulo do sumário: Respiração",
+   "Capítulo do sumário: Postura e segurança",
+   "Capítulo do sumário: Sequência da manhã",
+   "Capítulo do sumário: Mobilidade",
+   "Capítulo do sumário: Força suave",
+   "Capítulo do sumário: Meditação guiada"
   ],
   "publico": "Para quem busca cuidar do corpo e da imagem com rotina simples e segura, sem promessa milagrosa."
  },
@@ -415,13 +433,14 @@
   ],
   "subtitulo": "Técnicas, temperos e pratos para o dia a dia",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Culinaria-na-Pratica.pdf",
-  "descricao": "Culinária na Prática (46 páginas em PDF) — técnicas, temperos e pratos para o dia a dia. O conteúdo passa por mise en place, cortes e facas, temperos e sal, arroz e grãos e segue até cardápio semanal, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Culinária na Prática, ebook em PDF com 46 páginas. Técnicas, temperos e pratos para o dia a dia. Capítulos do sumário: Mise en place; Cortes e facas; Temperos e sal; Arroz e grãos; Carnes no ponto; Legumes saborosos; Molhos base; Sopas e caldos; Aproveitamento; Cardápio semanal.",
   "beneficios": [
-   "Dominar mise en place com passo a passo aplicável",
-   "Dominar cortes e facas com passo a passo aplicável",
-   "Dominar temperos e sal com passo a passo aplicável",
-   "Dominar arroz e grãos com passo a passo aplicável",
-   "Dominar carnes no ponto com passo a passo aplicável"
+   "Capítulo do sumário: Mise en place",
+   "Capítulo do sumário: Cortes e facas",
+   "Capítulo do sumário: Temperos e sal",
+   "Capítulo do sumário: Arroz e grãos",
+   "Capítulo do sumário: Carnes no ponto",
+   "Capítulo do sumário: Legumes saborosos"
   ],
   "publico": "Para quem quer uma casa mais prática, bonita e econômica no dia a dia."
  },
@@ -455,13 +474,14 @@
   ],
   "subtitulo": "Bolos, recheios e doces com técnica",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Confeitaria-na-Pratica.pdf",
-  "descricao": "Confeitaria na Prática (46 páginas em PDF) — bolos, recheios e doces com técnica. O conteúdo passa por utensílios e medidas, massas de bolo, recheios estáveis, coberturas e segue até qualidade e validade, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Confeitaria na Prática, ebook em PDF com 46 páginas. Bolos, recheios e doces com técnica. Capítulos do sumário: Utensílios e medidas; Massas de bolo; Recheios estáveis; Coberturas; Docinhos; Forno e ponto; Decoração simples; Precificação; Encomendas; Qualidade e validade.",
   "beneficios": [
-   "Dominar utensílios e medidas com passo a passo aplicável",
-   "Dominar massas de bolo com passo a passo aplicável",
-   "Dominar recheios estáveis com passo a passo aplicável",
-   "Dominar coberturas com passo a passo aplicável",
-   "Dominar docinhos com passo a passo aplicável"
+   "Capítulo do sumário: Utensílios e medidas",
+   "Capítulo do sumário: Massas de bolo",
+   "Capítulo do sumário: Recheios estáveis",
+   "Capítulo do sumário: Coberturas",
+   "Capítulo do sumário: Docinhos",
+   "Capítulo do sumário: Forno e ponto"
   ],
   "publico": "Para quem quer uma casa mais prática, bonita e econômica no dia a dia."
  },
@@ -495,13 +515,14 @@
   ],
   "subtitulo": null,
   "fonteConteudo": "PDF local conferido em 01/01/2027: Receitas-Economicas-na-Pratica.pdf",
-  "descricao": "Receitas Econômicas na Prática (46 páginas em PDF). O conteúdo passa por orçamento da cozinha, compras por lista, proteínas baratas, arroz e feijão criativos e segue até cardápio de 30 dias, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Receitas Econômicas na Prática, ebook em PDF com 46 páginas. Capítulos do sumário: Orçamento da cozinha; Compras por lista; Proteínas baratas; Arroz e feijão criativos; Sopas completas; Marmitas econômicas; Aproveitamento total; Congelamento; Feira e promoções; Cardápio de 30 dias.",
   "beneficios": [
-   "Dominar orçamento da cozinha com passo a passo aplicável",
-   "Dominar compras por lista com passo a passo aplicável",
-   "Dominar proteínas baratas com passo a passo aplicável",
-   "Dominar arroz e feijão criativos com passo a passo aplicável",
-   "Dominar sopas completas com passo a passo aplicável"
+   "Capítulo do sumário: Orçamento da cozinha",
+   "Capítulo do sumário: Compras por lista",
+   "Capítulo do sumário: Proteínas baratas",
+   "Capítulo do sumário: Arroz e feijão criativos",
+   "Capítulo do sumário: Sopas completas",
+   "Capítulo do sumário: Marmitas econômicas"
   ],
   "publico": "Para quem quer uma casa mais prática, bonita e econômica no dia a dia."
  },
@@ -535,13 +556,14 @@
   ],
   "subtitulo": null,
   "fonteConteudo": "PDF local conferido em 01/01/2027: Organizacao-Domestica-na-Pratica.pdf",
-  "descricao": "Organização Doméstica na Prática (46 páginas em PDF). O conteúdo passa por diagnóstico da casa, destralhe por zona, cozinha funcional, quartos e roupas e segue até manutenção, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Organização Doméstica na Prática, ebook em PDF com 46 páginas. Capítulos do sumário: Diagnóstico da casa; Destralhe por zona; Cozinha funcional; Quartos e roupas; Banheiro prático; Limpeza semanal; Documentos e contas; Compras da casa; Rotina da família; Manutenção.",
   "beneficios": [
-   "Dominar diagnóstico da casa com passo a passo aplicável",
-   "Dominar destralhe por zona com passo a passo aplicável",
-   "Dominar cozinha funcional com passo a passo aplicável",
-   "Dominar quartos e roupas com passo a passo aplicável",
-   "Dominar banheiro prático com passo a passo aplicável"
+   "Capítulo do sumário: Diagnóstico da casa",
+   "Capítulo do sumário: Destralhe por zona",
+   "Capítulo do sumário: Cozinha funcional",
+   "Capítulo do sumário: Quartos e roupas",
+   "Capítulo do sumário: Banheiro prático",
+   "Capítulo do sumário: Limpeza semanal"
   ],
   "publico": "Para quem quer uma casa mais prática, bonita e econômica no dia a dia."
  },
@@ -575,13 +597,14 @@
   ],
   "subtitulo": "Ambientes bonitos sem gastar uma fortuna",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Decoracao-na-Pratica.pdf",
-  "descricao": "Decoração na Prática (46 páginas em PDF) — ambientes bonitos sem gastar uma fortuna. O conteúdo passa por estilo e paleta, medidas e layout, iluminação, móveis essenciais e segue até antes e depois, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Decoração na Prática, ebook em PDF com 46 páginas. Ambientes bonitos sem gastar uma fortuna. Capítulos do sumário: Estilo e paleta; Medidas e layout; Iluminação; Móveis essenciais; Texturas e tecidos; Paredes e quadros; Plantas; Pequenos espaços; Orçamento por etapas; Antes e depois.",
   "beneficios": [
-   "Dominar estilo e paleta com passo a passo aplicável",
-   "Dominar medidas e layout com passo a passo aplicável",
-   "Dominar iluminação com passo a passo aplicável",
-   "Dominar móveis essenciais com passo a passo aplicável",
-   "Dominar texturas e tecidos com passo a passo aplicável"
+   "Capítulo do sumário: Estilo e paleta",
+   "Capítulo do sumário: Medidas e layout",
+   "Capítulo do sumário: Iluminação",
+   "Capítulo do sumário: Móveis essenciais",
+   "Capítulo do sumário: Texturas e tecidos",
+   "Capítulo do sumário: Paredes e quadros"
   ],
   "publico": "Para quem quer uma casa mais prática, bonita e econômica no dia a dia."
  },
@@ -615,13 +638,14 @@
   ],
   "subtitulo": "Plantas saudáveis em casa e no quintal",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Jardinagem-na-Pratica.pdf",
-  "descricao": "Jardinagem na Prática (46 páginas em PDF) — plantas saudáveis em casa e no quintal. O conteúdo passa por luz e espaço, solo e vasos, rega correta, adubação e segue até colheita, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Jardinagem na Prática, ebook em PDF com 46 páginas. Plantas saudáveis em casa e no quintal. Capítulos do sumário: Luz e espaço; Solo e vasos; Rega correta; Adubação; Horta em casa; Pragas; Poda; Plantas de sombra; Calendário; Colheita.",
   "beneficios": [
-   "Dominar luz e espaço com passo a passo aplicável",
-   "Dominar solo e vasos com passo a passo aplicável",
-   "Dominar rega correta com passo a passo aplicável",
-   "Dominar adubação com passo a passo aplicável",
-   "Dominar horta em casa com passo a passo aplicável"
+   "Capítulo do sumário: Luz e espaço",
+   "Capítulo do sumário: Solo e vasos",
+   "Capítulo do sumário: Rega correta",
+   "Capítulo do sumário: Adubação",
+   "Capítulo do sumário: Horta em casa",
+   "Capítulo do sumário: Pragas"
   ],
   "publico": "Para quem quer uma casa mais prática, bonita e econômica no dia a dia."
  },
@@ -655,13 +679,14 @@
   ],
   "subtitulo": "Criar, precificar e vender peças feitas à mão",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Artesanato-na-Pratica.pdf",
-  "descricao": "Artesanato na Prática (46 páginas em PDF) — criar, precificar e vender peças feitas à mão. O conteúdo passa por escolha da técnica, materiais e fornecedores, acabamento profissional, peças que vendem e segue até catálogo, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Artesanato na Prática, ebook em PDF com 46 páginas. Criar, precificar e vender peças feitas à mão. Capítulos do sumário: Escolha da técnica; Materiais e fornecedores; Acabamento profissional; Peças que vendem; Fotografia da peça; Precificação; Encomendas; Feiras e online; Embalagem; Catálogo.",
   "beneficios": [
-   "Dominar escolha da técnica com passo a passo aplicável",
-   "Dominar materiais e fornecedores com passo a passo aplicável",
-   "Dominar acabamento profissional com passo a passo aplicável",
-   "Dominar peças que vendem com passo a passo aplicável",
-   "Dominar fotografia da peça com passo a passo aplicável"
+   "Capítulo do sumário: Escolha da técnica",
+   "Capítulo do sumário: Materiais e fornecedores",
+   "Capítulo do sumário: Acabamento profissional",
+   "Capítulo do sumário: Peças que vendem",
+   "Capítulo do sumário: Fotografia da peça",
+   "Capítulo do sumário: Precificação"
   ],
   "publico": "Para quem cria conteúdo, arte ou serviços digitais e quer técnica com aplicação comercial."
  },
@@ -695,13 +720,14 @@
   ],
   "subtitulo": "Fotos melhores com celular ou câmera",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Fotografia-na-Pratica.pdf",
-  "descricao": "Fotografia na Prática (46 páginas em PDF) — fotos melhores com celular ou câmera. O conteúdo passa por luz que valoriza, composição, foco e exposição, retratos e segue até trabalho e preço, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Fotografia na Prática, ebook em PDF com 46 páginas. Fotos melhores com celular ou câmera. Capítulos do sumário: Luz que valoriza; Composição; Foco e exposição; Retratos; Produtos; Paisagens; Foto noturna; Edição no celular; Portfólio; Trabalho e preço.",
   "beneficios": [
-   "Dominar luz que valoriza com passo a passo aplicável",
-   "Dominar composição com passo a passo aplicável",
-   "Dominar foco e exposição com passo a passo aplicável",
-   "Dominar retratos com passo a passo aplicável",
-   "Dominar produtos com passo a passo aplicável"
+   "Capítulo do sumário: Luz que valoriza",
+   "Capítulo do sumário: Composição",
+   "Capítulo do sumário: Foco e exposição",
+   "Capítulo do sumário: Retratos",
+   "Capítulo do sumário: Produtos",
+   "Capítulo do sumário: Paisagens"
   ],
   "publico": "Para quem cria conteúdo, arte ou serviços digitais e quer técnica com aplicação comercial."
  },
@@ -735,13 +761,14 @@
   ],
   "subtitulo": "Identidade, layout e peças que vendem",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Design-Grafico-na-Pratica.pdf",
-  "descricao": "Design Gráfico na Prática (46 páginas em PDF) — identidade, layout e peças que vendem. O conteúdo passa por fundamentos visuais, tipografia, cor e contraste, layout e grade e segue até entrega de arquivos, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Design Gráfico na Prática, ebook em PDF com 46 páginas. Identidade, layout e peças que vendem. Capítulos do sumário: Fundamentos visuais; Tipografia; Cor e contraste; Layout e grade; Logo e identidade; Redes sociais; Impressos; Portfólio; Briefing e cliente; Entrega de arquivos.",
   "beneficios": [
-   "Dominar fundamentos visuais com passo a passo aplicável",
-   "Dominar tipografia com passo a passo aplicável",
-   "Dominar cor e contraste com passo a passo aplicável",
-   "Dominar layout e grade com passo a passo aplicável",
-   "Dominar logo e identidade com passo a passo aplicável"
+   "Capítulo do sumário: Fundamentos visuais",
+   "Capítulo do sumário: Tipografia",
+   "Capítulo do sumário: Cor e contraste",
+   "Capítulo do sumário: Layout e grade",
+   "Capítulo do sumário: Logo e identidade",
+   "Capítulo do sumário: Redes sociais"
   ],
   "publico": "Para quem cria conteúdo, arte ou serviços digitais e quer técnica com aplicação comercial."
  },
@@ -775,13 +802,14 @@
   ],
   "subtitulo": "Cortes, ritmo e vídeos que prendem",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Edicao-de-Videos-na-Pratica.pdf",
-  "descricao": "Edição de Vídeos na Prática (46 páginas em PDF) — cortes, ritmo e vídeos que prendem. O conteúdo passa por fluxo de edição, corte e ritmo, áudio limpo, legendas e segue até portfólio, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Edição de Vídeos na Prática, ebook em PDF com 46 páginas. Cortes, ritmo e vídeos que prendem. Capítulos do sumário: Fluxo de edição; Corte e ritmo; Áudio limpo; Legendas; Cor e luz; Transições; Reels e shorts; Exportação; Organização de arquivos; Portfólio.",
   "beneficios": [
-   "Dominar fluxo de edição com passo a passo aplicável",
-   "Dominar corte e ritmo com passo a passo aplicável",
-   "Dominar áudio limpo com passo a passo aplicável",
-   "Dominar legendas com passo a passo aplicável",
-   "Dominar cor e luz com passo a passo aplicável"
+   "Capítulo do sumário: Fluxo de edição",
+   "Capítulo do sumário: Corte e ritmo",
+   "Capítulo do sumário: Áudio limpo",
+   "Capítulo do sumário: Legendas",
+   "Capítulo do sumário: Cor e luz",
+   "Capítulo do sumário: Transições"
   ],
   "publico": "Para quem cria conteúdo, arte ou serviços digitais e quer técnica com aplicação comercial."
  },
@@ -815,13 +843,14 @@
   ],
   "subtitulo": null,
   "fonteConteudo": "PDF local conferido em 01/01/2027: Criacao-de-Conteudo-na-Pratica.pdf",
-  "descricao": "Criação de Conteúdo na Prática (46 páginas em PDF). O conteúdo passa por posicionamento, pilares de conteúdo, ideias infinitas, roteiros curtos e segue até análise, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Criação de Conteúdo na Prática, ebook em PDF com 46 páginas. Capítulos do sumário: Posicionamento; Pilares de conteúdo; Ideias infinitas; Roteiros curtos; Gravação simples; Edição rápida; Calendário; Engajamento; Monetização; Análise.",
   "beneficios": [
-   "Dominar posicionamento com passo a passo aplicável",
-   "Dominar pilares de conteúdo com passo a passo aplicável",
-   "Dominar ideias infinitas com passo a passo aplicável",
-   "Dominar roteiros curtos com passo a passo aplicável",
-   "Dominar gravação simples com passo a passo aplicável"
+   "Capítulo do sumário: Posicionamento",
+   "Capítulo do sumário: Pilares de conteúdo",
+   "Capítulo do sumário: Ideias infinitas",
+   "Capítulo do sumário: Roteiros curtos",
+   "Capítulo do sumário: Gravação simples",
+   "Capítulo do sumário: Edição rápida"
   ],
   "publico": "Para quem cria conteúdo, arte ou serviços digitais e quer técnica com aplicação comercial."
  },
@@ -855,13 +884,14 @@
   ],
   "subtitulo": null,
   "fonteConteudo": "PDF local conferido em 01/01/2027: Instagram-e-Redes-Sociais-na-Pratica.pdf",
-  "descricao": "Instagram e Redes Sociais na Prática (46 páginas em PDF). O conteúdo passa por perfil profissional, bio que converte, reels, stories e segue até calendário, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Instagram e Redes Sociais na Prática, ebook em PDF com 46 páginas. Capítulos do sumário: Perfil profissional; Bio que converte; Reels; Stories; Carrosséis; Direct e vendas; Anúncios; Métricas; Comunidade; Calendário.",
   "beneficios": [
-   "Dominar perfil profissional com passo a passo aplicável",
-   "Dominar bio que converte com passo a passo aplicável",
-   "Dominar reels com passo a passo aplicável",
-   "Dominar stories com passo a passo aplicável",
-   "Dominar carrosséis com passo a passo aplicável"
+   "Capítulo do sumário: Perfil profissional",
+   "Capítulo do sumário: Bio que converte",
+   "Capítulo do sumário: Reels",
+   "Capítulo do sumário: Stories",
+   "Capítulo do sumário: Carrosséis",
+   "Capítulo do sumário: Direct e vendas"
   ],
   "publico": "Para quem cria conteúdo, arte ou serviços digitais e quer técnica com aplicação comercial."
  },
@@ -895,13 +925,14 @@
   ],
   "subtitulo": "Celular, computador e segurança digital",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Tecnologia-na-Pratica.pdf",
-  "descricao": "Tecnologia na Prática (46 páginas em PDF) — celular, computador e segurança digital. O conteúdo passa por organização digital, senhas e segurança, backup, celular rápido e segue até rotina digital, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Tecnologia na Prática, ebook em PDF com 46 páginas. Celular, computador e segurança digital. Capítulos do sumário: Organização digital; Senhas e segurança; Backup; Celular rápido; Computador organizado; Nuvem; Golpes digitais; Privacidade; Ferramentas úteis; Rotina digital.",
   "beneficios": [
-   "Dominar organização digital com passo a passo aplicável",
-   "Dominar senhas e segurança com passo a passo aplicável",
-   "Dominar backup com passo a passo aplicável",
-   "Dominar celular rápido com passo a passo aplicável",
-   "Dominar computador organizado com passo a passo aplicável"
+   "Capítulo do sumário: Organização digital",
+   "Capítulo do sumário: Senhas e segurança",
+   "Capítulo do sumário: Backup",
+   "Capítulo do sumário: Celular rápido",
+   "Capítulo do sumário: Computador organizado",
+   "Capítulo do sumário: Nuvem"
   ],
   "publico": "Para quem cria conteúdo, arte ou serviços digitais e quer técnica com aplicação comercial."
  },
@@ -935,13 +966,14 @@
   ],
   "subtitulo": "Apps que economizam tempo e dinheiro",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Aplicativos-e-Ferramentas-Digitais-na-Pratica.pdf",
-  "descricao": "Aplicativos e Ferramentas Digitais na Prática (46 páginas em PDF) — apps que economizam tempo e dinheiro. O conteúdo passa por produtividade, finanças, design, vídeo e segue até sistema pessoal, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Aplicativos e Ferramentas Digitais na Prática, ebook em PDF com 46 páginas. Apps que economizam tempo e dinheiro. Capítulos do sumário: Produtividade; Finanças; Design; Vídeo; Estudo; Trabalho; Automação; Segurança; Gratuitos x pagos; Sistema pessoal.",
   "beneficios": [
-   "Dominar produtividade com passo a passo aplicável",
-   "Dominar finanças com passo a passo aplicável",
-   "Dominar design com passo a passo aplicável",
-   "Dominar vídeo com passo a passo aplicável",
-   "Dominar estudo com passo a passo aplicável"
+   "Capítulo do sumário: Produtividade",
+   "Capítulo do sumário: Finanças",
+   "Capítulo do sumário: Design",
+   "Capítulo do sumário: Vídeo",
+   "Capítulo do sumário: Estudo",
+   "Capítulo do sumário: Trabalho"
   ],
   "publico": "Para quem cria conteúdo, arte ou serviços digitais e quer técnica com aplicação comercial."
  },
@@ -975,13 +1007,14 @@
   ],
   "subtitulo": "Foco, energia e execução sem burnout",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Produtividade-na-Pratica.pdf",
-  "descricao": "Produtividade na Prática (46 páginas em PDF) — foco, energia e execução sem burnout. O conteúdo passa por diagnóstico do tempo, prioridades reais, blocos de foco, gestão de tarefas e segue até sistema pessoal, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Produtividade na Prática, ebook em PDF com 46 páginas. Foco, energia e execução sem burnout. Capítulos do sumário: Diagnóstico do tempo; Prioridades reais; Blocos de foco; Gestão de tarefas; Reuniões e mensagens; Energia e descanso; Ambiente de trabalho; Semana planejada; Revisão e métricas; Sistema pessoal.",
   "beneficios": [
-   "Dominar diagnóstico do tempo com passo a passo aplicável",
-   "Dominar prioridades reais com passo a passo aplicável",
-   "Dominar blocos de foco com passo a passo aplicável",
-   "Dominar gestão de tarefas com passo a passo aplicável",
-   "Dominar reuniões e mensagens com passo a passo aplicável"
+   "Capítulo do sumário: Diagnóstico do tempo",
+   "Capítulo do sumário: Prioridades reais",
+   "Capítulo do sumário: Blocos de foco",
+   "Capítulo do sumário: Gestão de tarefas",
+   "Capítulo do sumário: Reuniões e mensagens",
+   "Capítulo do sumário: Energia e descanso"
   ],
   "publico": "Para quem quer foco, constância e desenvolvimento pessoal com método aplicável."
  },
@@ -1015,13 +1048,14 @@
   ],
   "subtitulo": "Aprender mais com método e revisão",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Tecnicas-de-Estudo-na-Pratica.pdf",
-  "descricao": "Técnicas de Estudo na Prática (46 páginas em PDF) — aprender mais com método e revisão. O conteúdo passa por objetivo e diagnóstico, ambiente de estudo, leitura ativa, resumos inteligentes e segue até ajuste pelo erro, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Técnicas de Estudo na Prática, ebook em PDF com 46 páginas. Aprender mais com método e revisão. Capítulos do sumário: Objetivo e diagnóstico; Ambiente de estudo; Leitura ativa; Resumos inteligentes; Questões e simulados; Revisão espaçada; Memorização; Redação e prova; Cronograma realista; Ajuste pelo erro.",
   "beneficios": [
-   "Dominar objetivo e diagnóstico com passo a passo aplicável",
-   "Dominar ambiente de estudo com passo a passo aplicável",
-   "Dominar leitura ativa com passo a passo aplicável",
-   "Dominar resumos inteligentes com passo a passo aplicável",
-   "Dominar questões e simulados com passo a passo aplicável"
+   "Capítulo do sumário: Objetivo e diagnóstico",
+   "Capítulo do sumário: Ambiente de estudo",
+   "Capítulo do sumário: Leitura ativa",
+   "Capítulo do sumário: Resumos inteligentes",
+   "Capítulo do sumário: Questões e simulados",
+   "Capítulo do sumário: Revisão espaçada"
   ],
   "publico": "Para quem quer foco, constância e desenvolvimento pessoal com método aplicável."
  },
@@ -1055,13 +1089,14 @@
   ],
   "subtitulo": "Confiança, limites e presença no dia a dia",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Autoestima-na-Pratica.pdf",
-  "descricao": "Autoestima na Prática (46 páginas em PDF) — confiança, limites e presença no dia a dia. O conteúdo passa por autoconhecimento, diálogo interno, limites saudáveis, imagem pessoal e segue até plano de confiança, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Autoestima na Prática, ebook em PDF com 46 páginas. Confiança, limites e presença no dia a dia. Capítulos do sumário: Autoconhecimento; Diálogo interno; Limites saudáveis; Imagem pessoal; Comparações; Pequenas vitórias; Relacionamentos; Trabalho e voz; Rotina de cuidado; Plano de confiança.",
   "beneficios": [
-   "Dominar autoconhecimento com passo a passo aplicável",
-   "Dominar diálogo interno com passo a passo aplicável",
-   "Dominar limites saudáveis com passo a passo aplicável",
-   "Dominar imagem pessoal com passo a passo aplicável",
-   "Dominar comparações com passo a passo aplicável"
+   "Capítulo do sumário: Autoconhecimento",
+   "Capítulo do sumário: Diálogo interno",
+   "Capítulo do sumário: Limites saudáveis",
+   "Capítulo do sumário: Imagem pessoal",
+   "Capítulo do sumário: Comparações",
+   "Capítulo do sumário: Pequenas vitórias"
   ],
   "publico": "Para quem quer foco, constância e desenvolvimento pessoal com método aplicável."
  },
@@ -1095,13 +1130,14 @@
   ],
   "subtitulo": "Constância sem depender de motivação",
   "fonteConteudo": "PDF local conferido em 01/01/2027: Disciplina-e-Habitos-na-Pratica.pdf",
-  "descricao": "Disciplina e Hábitos na Prática (46 páginas em PDF) — constância sem depender de motivação. O conteúdo passa por identidade e hábito, gatilhos, ambiente, hábito mínimo e segue até sistema de 90 dias, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Disciplina e Hábitos na Prática, ebook em PDF com 46 páginas. Constância sem depender de motivação. Capítulos do sumário: Identidade e hábito; Gatilhos; Ambiente; Hábito mínimo; Registro; Falhas e retomada; Sono e energia; Foco digital; Revisão semanal; Sistema de 90 dias.",
   "beneficios": [
-   "Dominar identidade e hábito com passo a passo aplicável",
-   "Dominar gatilhos com passo a passo aplicável",
-   "Dominar ambiente com passo a passo aplicável",
-   "Dominar hábito mínimo com passo a passo aplicável",
-   "Dominar registro com passo a passo aplicável"
+   "Capítulo do sumário: Identidade e hábito",
+   "Capítulo do sumário: Gatilhos",
+   "Capítulo do sumário: Ambiente",
+   "Capítulo do sumário: Hábito mínimo",
+   "Capítulo do sumário: Registro",
+   "Capítulo do sumário: Falhas e retomada"
   ],
   "publico": "Para quem quer foco, constância e desenvolvimento pessoal com método aplicável."
  },
@@ -1135,13 +1171,14 @@
   ],
   "subtitulo": null,
   "fonteConteudo": "PDF local conferido em 01/01/2027: Guias-e-Manuais-Praticos-na-Pratica.pdf",
-  "descricao": "Guias e Manuais Práticos na Prática (46 páginas em PDF). O conteúdo passa por objetivo do guia, público, estrutura, linguagem clara e segue até publicação, com exemplos, erros comuns e aplicação prática em cada capítulo. Sem promessa milagrosa: método para entender, aplicar e ajustar pelo resultado.",
+  "descricao": "Guias e Manuais Práticos na Prática, ebook em PDF com 46 páginas. Capítulos do sumário: Objetivo do guia; Público; Estrutura; Linguagem clara; Passo a passo; Imagens e tabelas; Checklists; Revisão; Design; Publicação.",
   "beneficios": [
-   "Dominar objetivo do guia com passo a passo aplicável",
-   "Dominar público com passo a passo aplicável",
-   "Dominar estrutura com passo a passo aplicável",
-   "Dominar linguagem clara com passo a passo aplicável",
-   "Dominar passo a passo com passo a passo aplicável"
+   "Capítulo do sumário: Objetivo do guia",
+   "Capítulo do sumário: Público",
+   "Capítulo do sumário: Estrutura",
+   "Capítulo do sumário: Linguagem clara",
+   "Capítulo do sumário: Passo a passo",
+   "Capítulo do sumário: Imagens e tabelas"
   ],
   "publico": "Para quem quer foco, constância e desenvolvimento pessoal com método aplicável."
  }

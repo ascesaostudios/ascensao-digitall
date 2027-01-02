@@ -103,7 +103,7 @@ for p in prods:
 <p class="note">Você será levado ao checkout oficial deste ebook na Kiwify. Confira nome e preço antes de pagar.</p></div>
 </div></div>
 <section class="psec"><div class="prose">
-<h2>O que você vai aprender</h2>
+<h2>Capítulos em destaque (do sumário)</h2>
 <ul class="checks">{''.join(f'<li>{esc(b)}</li>' for b in p['beneficios'])}</ul>
 {sumario}
 <h2>Para quem é</h2><p>{esc(p['publico'])}</p>

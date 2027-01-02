@@ -1,20 +1,23 @@
 # Ascensão Digitall 2.0 — Relatório de correção (01/01/2027)
 
-Ordem oficial de correção executada. **Publicação autorizada por Maycon no
-mesmo link** `https://ascesaostudios.github.io/ascensao-digitall/` — versão
-pronta para publicação; preços e checkouts inalterados.
+Ordem oficial de correção executada. **Autorização de publicação:** Maycon
+disse em 01/01/2027 às 21:59: "Pode publicar quando acabar o site tem que
+ser o mesmo link". Link mantido:
+`https://ascesaostudios.github.io/ascensao-digitall/`; preços e checkouts
+inalterados.
 
 ## Correções realizadas
 
 1. **Conteúdo real dos produtos** — Páginas e sumários extraídos dos PDFs
    reais locais: **28/29 produtos** com páginas e capítulos verdadeiros
    (25 em `ebooks-digitall-capas` com 46p, Emagrecimento 61p, Renda Extra
-   51p no PDF local, Marketing Digital 46p). Descrições específicas por
+   54p no PDF publicado local, Marketing Digital 46p). Descrições específicas por
    ebook a partir de subtítulo e capítulos reais; benefícios derivados dos
    capítulos. **Pendência:** "Domine a IA com o Muse" — PDF original não
    localizado localmente; página declara sumário em conferência, sem
-   inventar páginas. Divergência: Renda Extra tem 51 páginas no PDF local;
-   conferir se o arquivo da Kiwify é o mesmo.
+   inventar páginas. Renda Extra conferido no PDF publicado local
+   `Renda-Extra-na-Pratica-7bdc7b79.pdf`: **54 páginas**, sumário na p.4
+   (a versão antiga de 51p foi descartada).
 2. **Fonte única de dados** — `assets/data/produtos.json` é a única fonte
    (nome, preço, checkout, capa, páginas, sumário, descrição). Catálogo
    carrega o JSON via fetch (cópia embutida em `catalogo.js` removida).
@@ -28,6 +31,11 @@ pronta para publicação; preços e checkouts inalterados.
    inventado). Com ID, carrega só após aceite no aviso de cookies (LGPD).
    Eventos: `page_view`, `view_product`, `search`, `click_checkout`.
    Compra confirmada exige webhook Kiwify (pendência), não é o clique.
+   **Estratégia webhook:** endpoint serverless (Cloudflare Worker/Vercel)
+   recebe o webhook da Kiwify, valida assinatura/segredo, deduplica por
+   ID do pedido, grava venda confirmada e só então envia evento de compra
+   ao GA4 (Measurement Protocol) com valor/moeda; reembolso gera evento
+   de estorno. Sem endpoint e segredo do proprietário, nada é simulado.
 5. **Visual premium** — Cores oficiais; tipografia e hierarquia do produto
    (subtítulo dourado, especificações, sumário em 2 colunas), botão de
    compra dourado, aviso de cookies. Evidências em `relatorios/*.png`.
@@ -50,7 +58,6 @@ pronta para publicação; preços e checkouts inalterados.
 
 1. ID real do GA4 + Search Console após publicar.
 2. PDF do "Domine a IA com o Muse" (páginas/sumário).
-3. Confirmar arquivo/páginas do Renda Extra na Kiwify.
 4. Webhook Kiwify (compras confirmadas) e prova social verdadeira.
 5. Lighthouse pós-publicação e compra real de ponta a ponta.
 
@@ -68,3 +75,19 @@ pronta para publicação; preços e checkouts inalterados.
 
 **Média: 644 ÷ 7 = 92,0/100** — abaixo dos 95, sem falha crítica. Falta para
 95: GA4 com ID, PDF do Muse, prova social e compra de ponta a ponta.
+
+## Revisão pós-crítica (01/01/2027)
+
+- Fonte única confirmada: `catalogo.js` só tem `let PRODUTOS=[]` e
+  `fetch('../assets/data/produtos.json')` — nenhuma lista embutida.
+- JSON-LD: parse de todos os blocos nas 38 páginas, 0 inválidos;
+  `og:image` exatamente 1 por página (teste automatizado).
+- Textos-template removidos: descrições agora são páginas + subtítulo +
+  capítulos do sumário real; "Dominar... passo a passo" eliminado.
+- PDF do Muse: busca em todo o workspace (115 PDFs) não localizou
+  arquivo do ebook; pendência mantida, sem inventar sumário.
+- GA4 sem ID real = pendência; nenhuma coleta externa até o proprietário
+  fornecer o ID.
+- Lighthouse: evidências anteriores em `relatorios/` (Home 98/100/100,
+  Catálogo 95/98/100, Produto 100/100/100); nova execução neste ambiente
+  falhou ao lançar o Chrome (sandbox), sem alterar os relatórios salvos.
