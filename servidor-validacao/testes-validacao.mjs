@@ -1,6 +1,6 @@
 // Testes mock do Worker de verificação de e-mail (sem rede, sem chave real).
 // Uso: node servidor-validacao/testes-validacao.mjs
-import { criarManipulador, enviarEmailResend, hashCodigo } from "./worker.js";
+import { criarManipulador, enviarEmailResend, hashCodigo, montarEmailVerificacao, tipoRemetente, VERSAO_WORKER } from "./worker.js";
 
 let pass = 0, fail = 0;
 function ok(nome, cond) {
@@ -41,7 +41,7 @@ const chamar = async (r, env = ENV) => {
 
 // Saúde e configuração
 let r = await chamar(req("/saude", undefined, { method: "GET" }));
-ok("GET /saude configurado", r.status === 200 && r.corpo.configurado === true);
+ok("GET /saude configurado + versão/remetente", r.status === 200 && r.corpo.configurado === true && r.corpo.versao === VERSAO_WORKER && r.corpo.remetenteTipo === "dominio_configurado");
 r = await chamar(req("/saude", undefined, { method: "GET" }), { ALLOWED_ORIGINS: ORIGEM });
 ok("GET /saude sem chave = não configurado", r.corpo.configurado === false);
 r = await chamar(req("/enviar-codigo", { email: "maria@email.com" }), { ALLOWED_ORIGINS: ORIGEM });
@@ -135,6 +135,47 @@ ok("Resend: endpoint/from/to/código no corpo",
 ok("Resend: chave só no Authorization, fora do corpo",
   chamadaResend.opts.headers.Authorization === "Bearer chave-de-teste"
   && !chamadaResend.opts.body.includes("chave-de-teste"));
+
+
+// E-mail profissional atual: logo oficial publicada + código/validade
+const emailProfissional = montarEmailVerificacao("123456");
+ok("e-mail com logo oficial e código",
+  emailProfissional.html.includes("https://ascesaostudios.github.io/ascensao-digitall/assets/img/logo-digitall.jpg")
+  && emailProfissional.html.includes("123456")
+  && emailProfissional.text.includes("10 minutos"));
+ok("tipoRemetente reconhece teste Resend",
+  tipoRemetente({ EMAIL_FROM: "Ascensão Digitall <onboarding@resend.dev>" }) === "teste_resend");
+
+// Recusa típica do remetente de teste: diagnóstico seguro, sem vazar bruto/chave
+let erroTeste = null;
+try {
+  await enviarEmailResend(
+    { RESEND_API_KEY: "chave-de-teste", EMAIL_FROM: "Ascensão Digitall <onboarding@resend.dev>" },
+    "cliente@email.com", "123456",
+    async () => ({ ok: false, status: 403, json: async () => ({ name: "validation_error", message: "You can only send testing emails to your own email address. To send emails to other recipients, please verify a domain." }) })
+  );
+} catch (e) { erroTeste = e; }
+ok("onboarding p/ terceiro = destinatario_restrito_remetente_teste",
+  erroTeste && erroTeste.codigoSeguro === "destinatario_restrito_remetente_teste"
+  && !String(erroTeste.message).includes("chave-de-teste"));
+
+const kv3 = kvMock();
+const fetchRestrito = criarManipulador({
+  kv: kv3,
+  enviarEmail: async () => { const e = new Error("resend_403"); e.codigoSeguro = "destinatario_restrito_remetente_teste"; throw e; },
+  agora: () => relogio,
+  gerarCodigo: () => "111111",
+});
+const respRestrito = await fetchRestrito(req("/enviar-codigo", { email: "cliente@email.com" }),
+  { ...ENV, EMAIL_FROM: "Ascensão Digitall <onboarding@resend.dev>" });
+const corpoRestrito = await respRestrito.json();
+ok("handler devolve diagnóstico seguro + remetenteTipo/versão",
+  respRestrito.status === 502
+  && corpoRestrito.erro === "destinatario_restrito_remetente_teste"
+  && corpoRestrito.remetenteTipo === "teste_resend"
+  && corpoRestrito.versao === VERSAO_WORKER
+  && !JSON.stringify(corpoRestrito).includes("cliente@email.com")
+  && !kv3.mapa.has("codigo:cliente@email.com"));
 
 console.log(pass + "/" + (pass + fail) + " testes do Worker pass");
 process.exit(fail ? 1 : 0);

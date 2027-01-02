@@ -1,5 +1,5 @@
 {
-  "data": "2027-01-02T04:05:33.077Z",
+  "data": "2027-01-02T04:18:00.398Z",
   "base_perguntas": 100,
   "cenarios": 200,
   "pass": 200,
@@ -140,8 +140,8 @@
     ]
   },
   "validacao_email": {
-    "total": 20,
-    "pass": 20,
+    "total": 22,
+    "pass": 22,
     "testes": [
       {
         "nome": "e-mail válido/inválido",
@@ -221,6 +221,14 @@
       },
       {
         "nome": "falha de rede vira sem_conexao (não verifica)",
+        "ok": true
+      },
+      {
+        "nome": "remetente teste: mensagem clara, sem culpar e-mail",
+        "ok": true
+      },
+      {
+        "nome": "remetente/chave pendente: mensagem de configuração",
         "ok": true
       }
     ]

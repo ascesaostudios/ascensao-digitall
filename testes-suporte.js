@@ -135,6 +135,11 @@ async function testesClienteMock(){
  const semRede=A.criarClienteValidacao("https://worker.exemplo",()=>Promise.reject(new Error("rede")));
  r=await semRede.verificarCodigo("maria@email.com","123456");
  validacaoTestes.push({nome:"falha de rede vira sem_conexao (não verifica)",ok:r.ok===false&&r.erro==="sem_conexao"});
+ validacaoTestes.push({nome:"remetente teste: mensagem clara, sem culpar e-mail",
+  ok:A.mensagemErroEnvioCodigo({erro:"destinatario_restrito_remetente_teste"}).includes("modo de teste")});
+ validacaoTestes.push({nome:"remetente/chave pendente: mensagem de configuração",
+  ok:A.mensagemErroEnvioCodigo({erro:"remetente_nao_verificado"}).includes("configuração pendente")
+  &&A.mensagemErroEnvioCodigo({erro:"chave_resend_invalida"}).includes("configuração pendente")});
 }
 
 const humanoPass=humanoTestes.filter(t=>t.ok).length;
@@ -163,7 +168,7 @@ let md="# Testes do assistente de suporte — 200 cenários\n\n"
  +"- Resultado: **"+pass+"/200 pass, "+(200-pass)+" fail**\n"
  +"- Botão clicável “Falar no Instagram” no fallback: **"+(botaoOk?"OK":"FALHOU")+"** ("+A.INSTAGRAM_URL+")\n"
  +"- Formulário humano (atendente/especialista/humano/pessoa): **"+humanoPass+"/"+humanoTestes.length+" pass** — detecção, validação dos 4 campos obrigatórios, botão “Enviar no direct” travado até tudo válido + e-mail verificado, mensagem preparada para colar no Instagram\n"
- +"- Verificação de e-mail por código: **"+validacaoPass+"/"+validacaoTestes.length+" pass** — gating (sem verificar não libera; trocou o e-mail, invalida), cliente mock enviar/verificar, pendência sem endpoint, selo verde. Worker: `node servidor-validacao/testes-validacao.mjs` (25 cenários mock)\n\n"
+ +"- Verificação de e-mail por código: **"+validacaoPass+"/"+validacaoTestes.length+" pass** — gating (sem verificar não libera; trocou o e-mail, invalida), cliente mock enviar/verificar, pendência sem endpoint, selo verde. Worker: `node servidor-validacao/testes-validacao.mjs` (cenários mock, incl. remetente de teste/logo/diagnóstico seguro)\n\n"
  +"| Tipo | Pass/Total |\n|---|---|\n"
  +Object.entries(rel.por_tipo).map(([t,v])=>"| "+t+" | "+v.pass+"/"+v.total+" |").join("\n")+"\n";
 if(falhas.length){md+="\n## Falhas\n\n"+falhas.map(f=>"- #"+f.n+" ["+f.tipo+"] “"+f.pergunta+"” → “"+f.resposta+"” (esperado conter: "+f.esperado+")").join("\n")+"\n";}

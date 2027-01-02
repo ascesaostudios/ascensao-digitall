@@ -226,6 +226,20 @@ function criarClienteValidacao(endpoint,fetchFn){
   }
  };
 }
+function mensagemErroEnvioCodigo(r){
+ r=r||{};
+ if(r.erro==="limite_envios"||r.erro==="limite_resend"||r.status===429)
+  return "Muitos códigos pedidos. Aguarde alguns minutos e tente de novo.";
+ if(r.erro==="validacao_nao_configurada"||r.status===503)
+  return "Verificação de e-mail ainda não ativada (pendente de configuração do servidor).";
+ if(r.erro==="destinatario_restrito_remetente_teste")
+  return "O envio ainda está em modo de teste e só aceita o e-mail do dono da loja. Fale com a loja pelo Instagram.";
+ if(r.erro==="remetente_nao_verificado"||r.erro==="chave_resend_invalida")
+  return "O servidor de e-mail está com a configuração pendente. Fale com a loja pelo Instagram.";
+ if(r.erro==="provedor_indisponivel")
+  return "O serviço de e-mail está indisponível agora. Tente de novo em alguns minutos.";
+ return "Não consegui enviar o código agora. Confira o e-mail e tente de novo.";
+}
 var HUMANO="Claro! Preencha o formulário aqui no chat (nome, telefone, e-mail e dúvida) e verifique seu e-mail com o código que enviamos para ele. Ao enviar, preparo a mensagem para você copiar e colar no direct do "+INSTA+" — nada é enviado automaticamente.";
 function responder(pergunta,prods){
  var q=norm(pergunta);
@@ -250,7 +264,7 @@ function responder(pergunta,prods){
  if(p)return p.nome+" — R$ "+p.preco+" (pagamento único). "+p.descricao+" Comprar: "+p.checkout;
  return FALLBACK;
 }
-if(typeof module!=="undefined"&&module.exports){module.exports={responder:responder,BASE:BASE,FALLBACK:FALLBACK,INSTAGRAM_URL:INSTAGRAM_URL,querHumano:querHumano,validarFormulario:validarFormulario,montarMensagem:montarMensagem,HUMANO:HUMANO,normalizarEmail:normalizarEmail,emailValido:emailValido,codigoValido:codigoValido,podeEnviarFormulario:podeEnviarFormulario,criarClienteValidacao:criarClienteValidacao};return;}
+if(typeof module!=="undefined"&&module.exports){module.exports={responder:responder,BASE:BASE,FALLBACK:FALLBACK,INSTAGRAM_URL:INSTAGRAM_URL,querHumano:querHumano,validarFormulario:validarFormulario,montarMensagem:montarMensagem,HUMANO:HUMANO,normalizarEmail:normalizarEmail,emailValido:emailValido,codigoValido:codigoValido,podeEnviarFormulario:podeEnviarFormulario,criarClienteValidacao:criarClienteValidacao,mensagemErroEnvioCodigo:mensagemErroEnvioCodigo};return;}
 // ---- Widget ----
 var script=document.currentScript,base=script?script.src.replace(/assets\/js\/assistente\.js.*$/,""):"";
 var prods=[];
@@ -361,13 +375,10 @@ function abrirFormularioHumano(){
     },1000);
     btnCodigo.textContent="Reenviar código (60s)";
     campoCodigo.disabled=false;campoCodigo.focus();
-   }else if(r.erro==="limite_envios"||r.status===429){
-    statusVerif.textContent="Muitos códigos pedidos. Aguarde alguns minutos e tente de novo.";
-   }else if(r.erro==="validacao_nao_configurada"||r.status===503){
-    statusVerif.textContent="Verificação de e-mail ainda não ativada (pendente de configuração do servidor).";
-    statusVerif.className="ad-verif-status ad-verif-pendente";
    }else{
-    statusVerif.textContent="Não consegui enviar o código agora. Confira o e-mail e tente de novo.";
+    statusVerif.textContent=mensagemErroEnvioCodigo(r);
+    if(r.erro==="validacao_nao_configurada"||r.status===503)
+     statusVerif.className="ad-verif-status ad-verif-pendente";
    }
    atualizarBotao();msgs.scrollTop=msgs.scrollHeight;
   });

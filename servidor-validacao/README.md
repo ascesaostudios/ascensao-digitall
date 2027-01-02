@@ -15,6 +15,14 @@ free da Cloudflare e da Resend, dentro dos limites deles).
   `https://ascensao-digitall-validacao.mayconbari1.workers.dev`;
 - `/saude` respondeu `ok:true` e `configurado:true` após a implantação
   do secret da Resend;
+- em 02/01/2027, o `/saude` ao vivo ainda não trazia `versao` nem
+  `remetenteTipo`: prova de que a Cloudflare estava com código anterior
+  ao `worker.js` local (e-mail profissional com logo + diagnóstico).
+  É preciso colar/implantar o `worker.js` atual no Worker existente,
+  preservando secret `RESEND_API_KEY`, variáveis e KV `VALIDACAO_KV`;
+  depois o `/saude` deve mostrar
+  `versao:"2027-01-02-logo-remetente-diagnostico"` e
+  `remetenteTipo:"teste_resend"` enquanto durar o remetente de teste;
 - `VALIDACAO_EMAIL_ENDPOINT` em `assets/js/config.js` aponta para esse
   Worker, sem nenhuma chave no site;
 - o formulário só libera **Enviar no direct** com os quatro campos
@@ -63,8 +71,13 @@ desse domínio, seguido de teste ponta a ponta.
 
 Erros: `email_invalido`/`codigo_invalido`/`codigo_incorreto`/
 `codigo_expirado` (400), `limite_envios`/`muitas_tentativas` (429),
-`origem_nao_permitida` (403), `falha_envio` (502),
-`validacao_nao_configurada` (503, sem secret/remetente/KV).
+`origem_nao_permitida` (403), `validacao_nao_configurada` (503, sem
+secret/remetente/KV) e, no envio (502), diagnóstico seguro sem mensagem
+bruta/chave/destinatário/código:
+`destinatario_restrito_remetente_teste` (remetente
+`onboarding@resend.dev` tentando outro e-mail),
+`remetente_nao_verificado`, `chave_resend_invalida`, `limite_resend`,
+`provedor_indisponivel` ou `falha_envio`.
 
 ## Segurança e limites
 
@@ -80,6 +93,6 @@ Erros: `email_invalido`/`codigo_invalido`/`codigo_incorreto`/
 ## Testes (mock, sem rede e sem chave real)
 
 ```bash
-node servidor-validacao/testes-validacao.mjs   # Worker: 25 cenários
+node servidor-validacao/testes-validacao.mjs   # Worker: cenários mock
 node testes-suporte.js                          # site: fluxo + gating
 ```

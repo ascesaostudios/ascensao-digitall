@@ -1,21 +1,23 @@
 # Worker de verificação de e-mail — Ascensão Digitall
 # Deploy: ver README.md desta pasta. NENHUMA chave neste arquivo:
 # a chave da Resend entra só como secret (wrangler secret put).
-name = "validacao-email-ascensao-digitall"
+name = "ascensao-digitall-validacao"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
 [vars]
-# Remetente verificado na Resend (domínio próprio verificado — ver README).
-# PENDÊNCIA: preencher com o remetente real, ex.: "Ascensão Digitall <suporte@seudominio.com.br>"
-EMAIL_FROM = ""
+# Estado implantado em 02/01/2027: remetente de teste da Resend.
+# Ele só entrega ao e-mail do dono da conta; para clientes, verificar
+# domínio próprio e trocar por ex. "Ascensão Digitall <suporte@seudominio.com.br>".
+EMAIL_FROM = "Ascensão Digitall <onboarding@resend.dev>"
 # Origens que podem chamar o Worker (site oficial + teste local opcional).
 ALLOWED_ORIGINS = "https://ascesaostudios.github.io"
 
 # KV onde ficam hash do código (10 min) e contadores de limite.
-# PENDÊNCIA: criar com `npx wrangler kv namespace create VALIDACAO_KV`
-# e colar aqui o id retornado (id não é segredo).
+# O namespace já existe na Cloudflare e está ligado no painel.
+# Antes de deploy via Wrangler, colar aqui o id real (id não é segredo);
+# colando worker.js no painel, preservar a associação VALIDACAO_KV existente.
 [[kv_namespaces]]
 binding = "VALIDACAO_KV"
 id = "PREENCHER_ID_KV"

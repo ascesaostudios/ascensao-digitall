@@ -19,6 +19,7 @@
 // kv (get/put/delete), enviarEmailResend, agora, gerarCodigo.
 
 export const EXPIRACAO_SEGUNDOS = 600; // 10 minutos
+export const VERSAO_WORKER = "2027-01-02-logo-remetente-diagnostico";
 export const MAX_TENTATIVAS = 5;
 export const COOLDOWN_ENVIO_SEGUNDOS = 60;
 export const MAX_ENVIOS_EMAIL = 3; // por janela de 15 min
@@ -74,6 +75,33 @@ export function montarEmailVerificacao(codigo){
 </table></td></tr></table></body></html>`;
  return {subject:"Seu código de verificação — Ascensão Digitall",text,html};
 }
+export function tipoRemetente(env) {
+  const remetente = String((env && env.EMAIL_FROM) || "").trim().toLowerCase();
+  if (!remetente) return "ausente";
+  if (remetente.includes("onboarding@resend.dev")) return "teste_resend";
+  return "dominio_configurado";
+}
+
+// Diagnóstico seguro: traduz a recusa da Resend para um código nosso,
+// sem devolver mensagem bruta, chave, destinatário ou código ao site.
+export function classificarErroResend(status, corpo, env) {
+  const texto = [corpo && corpo.name, corpo && corpo.message, corpo && corpo.error]
+    .filter(Boolean).join(" ").toLowerCase();
+  if (tipoRemetente(env) === "teste_resend" &&
+      /only send|testing emails|your own email|verify a domain|domain.*not verified|not verified/.test(texto)) {
+    return "destinatario_restrito_remetente_teste";
+  }
+  if (/domain.*not verified|not verified|sender.*not.*verified|from.*domain/.test(texto)) {
+    return "remetente_nao_verificado";
+  }
+  if (status === 401 || /invalid api key|unauthorized|api key.*invalid/.test(texto)) {
+    return "chave_resend_invalida";
+  }
+  if (status === 429 || /rate limit|too many requests|quota/.test(texto)) return "limite_resend";
+  if (status >= 500) return "provedor_indisponivel";
+  return "falha_envio";
+}
+
 // Envio real pela Resend. A chave vem do secret do Worker (env).
 export async function enviarEmailResend(env, email, codigo, fetchFn) {
   const chamar = fetchFn || fetch;
@@ -83,7 +111,14 @@ export async function enviarEmailResend(env, email, codigo, fetchFn) {
     headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
     body: JSON.stringify({ from: env.EMAIL_FROM, to: [email], subject: mensagem.subject, text: mensagem.text, html: mensagem.html }),
   });
-  if (!resp.ok) throw new Error("resend_" + resp.status);
+  if (!resp.ok) {
+    let corpo = {};
+    try { corpo = await resp.json(); } catch { corpo = {}; }
+    const erro = new Error("resend_" + resp.status);
+    erro.codigoSeguro = classificarErroResend(resp.status, corpo, env);
+    erro.statusProvedor = resp.status;
+    throw erro;
+  }
   return resp;
 }
 
@@ -149,9 +184,13 @@ export function criarManipulador(deps) {
     const codigo = novoCodigo();
     try {
       await enviarEmail(env, email, codigo);
-    } catch {
+    } catch (e) {
       // Sem código gravado se o envio falhou: nada para verificar depois.
-      return responder(env, request, 502, { ok: false, erro: "falha_envio" });
+      // Só código seguro de diagnóstico; nunca mensagem bruta da Resend.
+      const permitidos = ["destinatario_restrito_remetente_teste", "remetente_nao_verificado",
+        "chave_resend_invalida", "limite_resend", "provedor_indisponivel", "falha_envio"];
+      const erro = permitidos.includes(e && e.codigoSeguro) ? e.codigoSeguro : "falha_envio";
+      return responder(env, request, 502, { ok: false, erro, remetenteTipo: tipoRemetente(env), versao: VERSAO_WORKER });
     }
     const hash = await hashCodigo(email, codigo, env.CODIGO_PEPPER);
     await kv.put("codigo:" + email,
@@ -209,7 +248,13 @@ export function criarManipulador(deps) {
       return responder(env, request, 403, { ok: false, erro: "origem_nao_permitida" });
     }
     if (request.method === "GET" && url.pathname === "/saude") {
-      return responder(env, request, 200, { ok: true, configurado: configurado(env) });
+      return responder(env, request, 200, {
+        ok: true,
+        servico: "ascensao-digitall-validacao",
+        configurado: configurado(env),
+        remetenteTipo: tipoRemetente(env),
+        versao: VERSAO_WORKER,
+      });
     }
     if (request.method === "POST" && url.pathname === "/enviar-codigo") return enviarCodigo(env, request);
     if (request.method === "POST" && url.pathname === "/verificar-codigo") return verificarCodigo(env, request);
